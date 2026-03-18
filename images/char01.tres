@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dca7kmbe1k7d4"]
+
+[ext_resource type="Texture2D" uid="uid://c3s2nbyhrv47d" path="res://images/char_01_walk.png" id="1_bnd25"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huxrg"]
+atlas = ExtResource("1_bnd25")
+region = Rect2(22, 9, 72, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1pr2b"]
+atlas = ExtResource("1_bnd25")
+region = Rect2(128, 9, 72, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ii5s8"]
+atlas = ExtResource("1_bnd25")
+region = Rect2(234, 9, 72, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftfi8"]
+atlas = ExtResource("1_bnd25")
+region = Rect2(340, 9, 72, 226)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huxrg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1pr2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ii5s8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftfi8")
+}],
+"loop": true,
+"name": &"move",
+"speed": 5.0
+}]

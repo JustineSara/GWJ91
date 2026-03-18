@@ -10,16 +10,18 @@ var dict_room_images = {
 	"training-dexterity": preload("res://images/room_trainning-dexterity.png")
 	}
 var dict_room_cost = {
-	"kitchen": 20,
+	"empty": 2,
 	"dormitory": 5,
-	"training-dexterity": 20
+	"training-dexterity": 20,
+	"kitchen": 20,
 }
 
 
 @onready var container = get_node("VBoxContainer")
+@onready var label_norooms = $"VBoxContainer/Label-norooms"
+@onready var v_box_container = $VBoxContainer
 
 var dict_room_node = {}
-var available_room = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -36,16 +38,24 @@ func _ready():
 	for r in dict_room_node:
 		dict_room_node[r]._pressed_withname.connect(_pressed)
 
-func _on_buying(new_available_room):
-	available_room = new_available_room
-	if available_room.size() == 0:
-		print("no rooms to buy")
+func _on_buying(dowhat, new_available_rooms):
+	if dowhat == "hide":
+		v_box_container.hide()
+	elif dowhat == "show":
+		for r in dict_room_node:
+			dict_room_node[r].hide()
+		v_box_container.show()
+		if new_available_rooms.size() == 0:
+			print("no rooms to buy")
+			label_norooms.show()
+		else:
+			label_norooms.hide()
+			for r in new_available_rooms:
+				dict_room_node[r].show()
 	else:
-		for r in available_room:
-			dict_room_node[r].show()
+		print("!! do not know the command ", str(dowhat), "sent to _on_bying (buy_room)!")
 
-func _pressed(name):
-	print("buying ", name )
-	for r in available_room:
-		dict_room_node[r].hide()
-	bought_room.emit(name, dict_room_cost[name])
+func _pressed(room_name):
+	print("buying ", room_name )
+	v_box_container.hide()
+	bought_room.emit(room_name, dict_room_cost[room_name])

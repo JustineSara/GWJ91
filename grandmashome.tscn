@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bul5frgtpml2o" path="res://images/house.png" id="1_bqrvc"]
 [ext_resource type="Script" uid="uid://dyka8yv8sl1fc" path="res://scripts/manager.gd" id="1_unme3"]
+[ext_resource type="Texture2D" uid="uid://d2o2afc1foajd" path="res://images/black.png" id="2_6or4k"]
 [ext_resource type="Script" uid="uid://le7qxykhmwcb" path="res://scripts/money.gd" id="2_diw26"]
 [ext_resource type="Texture2D" uid="uid://rdgh8isr2qph" path="res://images/room_empty.png" id="2_njam3"]
 [ext_resource type="Texture2D" uid="uid://60jgbsrd034y" path="res://images/room_grandma.png" id="3_diw26"]
@@ -12,11 +13,24 @@
 [ext_resource type="Texture2D" uid="uid://c2v6gvslx07b1" path="res://images/room_trainning-dexterity.png" id="9_unme3"]
 [ext_resource type="Script" uid="uid://cgp4p7i0htoc6" path="res://scripts/button_buy_.gd" id="10_ekdpx"]
 [ext_resource type="Script" uid="uid://cy2lq5q8sy1x5" path="res://scripts/characters.gd" id="12_qpcum"]
+[ext_resource type="SpriteFrames" uid="uid://dca7kmbe1k7d4" path="res://images/char01.tres" id="12_sgf5r"]
 [ext_resource type="Texture2D" uid="uid://dgkf5dkc5doyp" path="res://images/char.png" id="12_v44oh"]
 [ext_resource type="Script" uid="uid://c134uud0h463k" path="res://scripts/mamie.gd" id="12_yndtl"]
 [ext_resource type="Texture2D" uid="uid://byewwka6ubnqe" path="res://images/char_mamie.png" id="13_v44oh"]
 [ext_resource type="Texture2D" uid="uid://q3rj721vhq07" path="res://images/chatbubble.png" id="14_qpcum"]
+[ext_resource type="Texture2D" uid="uid://blbkng8t3cgm0" path="res://images/button_cross.png" id="14_xjbmf"]
+[ext_resource type="Texture2D" uid="uid://bx38ih6s6p8x1" path="res://images/button_recruit.png" id="15_3t1rs"]
 [ext_resource type="Texture2D" uid="uid://dw8gf3mqb1nsd" path="res://images/button_next.png" id="15_xjbmf"]
+[ext_resource type="Texture2D" uid="uid://y5ndmf3evc0k" path="res://images/cadreblanc.png" id="20_6or4k"]
+[ext_resource type="Texture2D" uid="uid://g1w68w27uk05" path="res://images/button_blue.png" id="21_kn32w"]
+[ext_resource type="Script" uid="uid://bx7je7qfcuds2" path="res://scripts/button_recruit_.gd" id="23_4rcfs"]
+[ext_resource type="Texture2D" uid="uid://lv1qobla27v1" path="res://images/button_grey.png" id="23_kn32w"]
+
+[sub_resource type="Theme" id="Theme_yndtl"]
+default_font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_qpcum"]
+font_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_ekdpx"]
 resource_name = "roomcost"
@@ -24,16 +38,180 @@ font_size = 50
 font_color = Color(0, 0, 0, 1)
 outline_size = 20
 
-[sub_resource type="Theme" id="Theme_yndtl"]
-default_font_size = 25
+[sub_resource type="LabelSettings" id="LabelSettings_xjbmf"]
+font_size = 14
+
+[sub_resource type="Theme" id="Theme_rpk8g"]
+default_font_size = 11
+
+[sub_resource type="LabelSettings" id="LabelSettings_4rcfs"]
+font_size = 28
+
+[sub_resource type="LabelSettings" id="LabelSettings_sgf5r"]
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_aoecl"]
+font_size = 17
 
 [node name="Node2D" type="Node2D" unique_id=744995314]
 script = ExtResource("1_unme3")
 
-[node name="Sprite2D-Background" type="Sprite2D" parent="." unique_id=794254189]
+[node name="BlackBackground" type="Sprite2D" parent="." unique_id=674590165]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_6or4k")
+centered = false
+
+[node name="House" type="Node2D" parent="." unique_id=348313176]
+position = Vector2(-64, 0)
+
+[node name="Sprite2D-Background" type="Sprite2D" parent="House" unique_id=794254189]
 position = Vector2(575.78375, 323.665)
 scale = Vector2(1.3518596, 1.2493606)
 texture = ExtResource("1_bqrvc")
+
+[node name="room" type="Node2D" parent="House" unique_id=1818825851]
+
+[node name="Node2D-room0" type="Node2D" parent="House/room" unique_id=26311720]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+
+[node name="Button" type="Button" parent="House/room/Node2D-room0" unique_id=1719415031]
+offset_left = 287.0
+offset_top = 259.0
+offset_right = 527.0
+offset_bottom = 349.0
+
+[node name="Node2D-room1" type="Node2D" parent="House/room" unique_id=319867231]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+room_id = 1
+
+[node name="Button" type="Button" parent="House/room/Node2D-room1" unique_id=1301931367]
+offset_left = 441.0
+offset_top = 142.0
+offset_right = 681.0
+offset_bottom = 232.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room2" type="Node2D" parent="House/room" unique_id=310682495]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+roomtype = "grandma"
+room_id = 2
+
+[node name="Button" type="Button" parent="House/room/Node2D-room2" unique_id=1509377667]
+offset_left = 282.0
+offset_top = 363.0
+offset_right = 542.0
+offset_bottom = 469.0
+icon = ExtResource("3_diw26")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Node2D-room3" type="Node2D" parent="House/room" unique_id=1404629822]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+room_id = 3
+
+[node name="Button" type="Button" parent="House/room/Node2D-room3" unique_id=688786914]
+offset_left = 614.0
+offset_top = 260.0
+offset_right = 854.0
+offset_bottom = 350.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room4" type="Node2D" parent="House/room" unique_id=1770536521]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+room_id = 4
+
+[node name="Button" type="Button" parent="House/room/Node2D-room4" unique_id=1119171133]
+offset_left = 612.0
+offset_top = 487.0
+offset_right = 852.0
+offset_bottom = 577.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room5" type="Node2D" parent="House/room" unique_id=1378996515]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+room_id = 5
+
+[node name="Button" type="Button" parent="House/room/Node2D-room5" unique_id=37694504]
+offset_left = 287.0
+offset_top = 489.0
+offset_right = 527.0
+offset_bottom = 579.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room6" type="Node2D" parent="House/room" unique_id=1839851279]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+roomtype = "kitchen"
+room_id = 10
+
+[node name="Button" type="Button" parent="House/room/Node2D-room6" unique_id=873145973]
+offset_left = 616.0
+offset_top = 365.0
+offset_right = 857.0
+offset_bottom = 472.0
+icon = ExtResource("4_dw328")
+expand_icon = true
+
+[node name="Characters" type="Node2D" parent="House" unique_id=1511466883]
+
+[node name="Node2D-Mamie" type="Node2D" parent="House/Characters" unique_id=1932934681]
+script = ExtResource("12_yndtl")
+
+[node name="Button" type="Button" parent="House/Characters/Node2D-Mamie" unique_id=1495138507]
+offset_left = 473.0
+offset_top = 399.0
+offset_right = 518.0
+offset_bottom = 459.0
+icon = ExtResource("13_v44oh")
+flat = true
+expand_icon = true
+
+[node name="MamyTalks" type="Sprite2D" parent="House/Characters/Node2D-Mamie" unique_id=381849412]
+visible = false
+position = Vector2(299, 280)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_qpcum")
+flip_h = true
+
+[node name="Button" type="Button" parent="House/Characters/Node2D-Mamie/MamyTalks" unique_id=123164347]
+offset_left = -162.0
+offset_top = 152.0
+offset_right = 138.0
+offset_bottom = 272.0
+icon = ExtResource("15_xjbmf")
+icon_alignment = 1
+expand_icon = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="House/Characters/Node2D-Mamie/MamyTalks" unique_id=2747181]
+offset_left = -208.0
+offset_top = -122.0
+offset_right = 172.0
+offset_bottom = 78.0
+theme = SubResource("Theme_yndtl")
+scroll_active = false
+
+[node name="Node2D" type="Node2D" parent="House/Characters" unique_id=1009387990]
+position = Vector2(572, 420)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="House/Characters/Node2D" unique_id=1234127151]
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("12_sgf5r")
+animation = &"move"
+autoplay = "move"
+frame_progress = 0.49183717
 
 [node name="Node2D-Money" type="Node2D" parent="." unique_id=1253729206]
 script = ExtResource("2_diw26")
@@ -52,98 +230,20 @@ size_flags_horizontal = 3
 text = "10"
 vertical_alignment = 1
 
-[node name="Node2D-room0" type="Node2D" parent="." unique_id=26311720]
-script = ExtResource("4_a47uw")
-
-[node name="Button" type="Button" parent="Node2D-room0" unique_id=1719415031]
-offset_left = 287.0
-offset_top = 259.0
-offset_right = 527.0
-offset_bottom = 349.0
-
-[node name="Node2D-room1" type="Node2D" parent="." unique_id=319867231]
-script = ExtResource("4_a47uw")
-room_id = 1
-
-[node name="Button" type="Button" parent="Node2D-room1" unique_id=1301931367]
-offset_left = 441.0
-offset_top = 142.0
-offset_right = 681.0
-offset_bottom = 232.0
-icon = ExtResource("2_njam3")
-
-[node name="Node2D-room2" type="Node2D" parent="." unique_id=310682495]
-script = ExtResource("4_a47uw")
-roomtype = "grandma"
-room_id = 2
-
-[node name="Button" type="Button" parent="Node2D-room2" unique_id=1509377667]
-offset_left = 282.0
-offset_top = 363.0
-offset_right = 542.0
-offset_bottom = 469.0
-icon = ExtResource("3_diw26")
-icon_alignment = 1
-expand_icon = true
-
-[node name="Node2D-room3" type="Node2D" parent="." unique_id=1404629822]
-script = ExtResource("4_a47uw")
-room_id = 3
-
-[node name="Button" type="Button" parent="Node2D-room3" unique_id=688786914]
-offset_left = 614.0
-offset_top = 260.0
-offset_right = 854.0
-offset_bottom = 350.0
-icon = ExtResource("2_njam3")
-
-[node name="Node2D-room4" type="Node2D" parent="." unique_id=1770536521]
-script = ExtResource("4_a47uw")
-room_id = 4
-
-[node name="Button" type="Button" parent="Node2D-room4" unique_id=1119171133]
-offset_left = 612.0
-offset_top = 487.0
-offset_right = 852.0
-offset_bottom = 577.0
-icon = ExtResource("2_njam3")
-
-[node name="Node2D-room5" type="Node2D" parent="." unique_id=1378996515]
-script = ExtResource("4_a47uw")
-room_id = 5
-
-[node name="Button" type="Button" parent="Node2D-room5" unique_id=37694504]
-offset_left = 287.0
-offset_top = 489.0
-offset_right = 527.0
-offset_bottom = 579.0
-icon = ExtResource("2_njam3")
-
-[node name="Node2D-room6" type="Node2D" parent="." unique_id=1839851279]
-script = ExtResource("4_a47uw")
-roomtype = "kitchen"
-room_id = 10
-
-[node name="Button" type="Button" parent="Node2D-room6" unique_id=873145973]
-offset_left = 616.0
-offset_top = 365.0
-offset_right = 857.0
-offset_bottom = 472.0
-icon = ExtResource("4_dw328")
-expand_icon = true
-
 [node name="Node2D-buyingroom" type="Node2D" parent="." unique_id=527404512]
 position = Vector2(930, 133)
 script = ExtResource("8_tvpe2")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Node2D-buyingroom" unique_id=845739527]
+visible = false
 offset_left = 1.0
 offset_right = 201.0
 offset_bottom = 400.0
 
 [node name="Label" type="Label" parent="Node2D-buyingroom/VBoxContainer" unique_id=1312059633]
 layout_mode = 2
-text = "Buy"
+text = "Buying new rooms"
+label_settings = SubResource("LabelSettings_qpcum")
 
 [node name="Button-buy-" type="Button" parent="Node2D-buyingroom/VBoxContainer" unique_id=928775392]
 visible = false
@@ -175,10 +275,25 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("9_unme3")
 centered = false
 
+[node name="Label-norooms" type="RichTextLabel" parent="Node2D-buyingroom/VBoxContainer" unique_id=1959286798]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+bbcode_enabled = true
+text = "
+[i]no rooms available at the moment[/i]"
+autowrap_mode = 2
+
 [node name="Node2D-Characters" type="Node2D" parent="." unique_id=1062943203]
 script = ExtResource("12_qpcum")
 
 [node name="Node2D-counter" type="Node2D" parent="Node2D-Characters" unique_id=265222378]
+
+[node name="Button" type="Button" parent="Node2D-Characters/Node2D-counter" unique_id=1570012502]
+offset_left = 875.0
+offset_top = 8.0
+offset_right = 1010.0
+offset_bottom = 53.0
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D-Characters/Node2D-counter" unique_id=181523955]
 position = Vector2(898, 31)
@@ -193,44 +308,327 @@ offset_bottom = 41.0
 text = "0/0"
 metadata/_edit_use_anchors_ = true
 
-[node name="Node2D-Mamie" type="Node2D" parent="Node2D-Characters" unique_id=1932934681]
-script = ExtResource("12_yndtl")
+[node name="Node2D-list" type="Node2D" parent="Node2D-Characters" unique_id=901966682]
+position = Vector2(923, 79)
 
-[node name="Button" type="Button" parent="Node2D-Characters/Node2D-Mamie" unique_id=1495138507]
-offset_left = 473.0
-offset_top = 399.0
-offset_right = 518.0
-offset_bottom = 459.0
-icon = ExtResource("13_v44oh")
-flat = true
+[node name="ScrollContainer" type="ScrollContainer" parent="Node2D-Characters/Node2D-list" unique_id=213802977]
+custom_minimum_size = Vector2(230, 510)
+offset_left = -11.0
+offset_top = -2.0
+offset_right = 219.0
+offset_bottom = 508.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-Characters/Node2D-list/ScrollContainer" unique_id=1730118735]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer" unique_id=297009377]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Friends at Home"
+label_settings = SubResource("LabelSettings_qpcum")
+
+[node name="Button" type="Button" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Label" unique_id=1074554894]
+custom_minimum_size = Vector2(30, 30)
+layout_direction = 3
+layout_mode = 0
+offset_left = 20.0
+offset_right = 50.0
+offset_bottom = 30.0
+icon = ExtResource("14_xjbmf")
 expand_icon = true
 
-[node name="MamyTalks" type="Sprite2D" parent="Node2D-Characters/Node2D-Mamie" unique_id=381849412]
+[node name="Label-nofriends" type="RichTextLabel" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer" unique_id=743232238]
 visible = false
-position = Vector2(299, 280)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("14_qpcum")
-flip_h = true
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+bbcode_enabled = true
+text = "[i]no friends, you might want to recruit[/i]"
+autowrap_mode = 2
 
-[node name="Button" type="Button" parent="Node2D-Characters/Node2D-Mamie/MamyTalks" unique_id=123164347]
-offset_left = -162.0
-offset_top = 152.0
-offset_right = 138.0
-offset_bottom = 272.0
-icon = ExtResource("15_xjbmf")
+[node name="Button-recruit" type="Button" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer" unique_id=191032319]
+visible = false
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+icon = ExtResource("15_3t1rs")
 icon_alignment = 1
 expand_icon = true
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Node2D-Characters/Node2D-Mamie/MamyTalks" unique_id=2747181]
-offset_left = -208.0
-offset_top = -122.0
-offset_right = 172.0
-offset_bottom = 78.0
-theme = SubResource("Theme_yndtl")
+[node name="Control" type="Control" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer" unique_id=897244800]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Friend-model" type="HBoxContainer" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer" unique_id=1016307774]
+visible = false
+custom_minimum_size = Vector2(0, 45)
+layout_direction = 2
+layout_mode = 2
+
+[node name="Container" type="Control" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model" unique_id=1463592977]
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+
+[node name="Portrait" type="Sprite2D" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model/Container" unique_id=634145469]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("12_v44oh")
+centered = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model" unique_id=2036117982]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model/VBoxContainer" unique_id=650608471]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Jerome"
+label_settings = SubResource("LabelSettings_xjbmf")
+horizontal_alignment = 2
+
+[node name="Stats" type="RichTextLabel" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model/VBoxContainer" unique_id=1002214064]
+layout_mode = 2
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "Speed 1    Charm 1    Geek 1"
+fit_content = true
 scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="Node2D-recruitement" type="Node2D" parent="Node2D-Characters" unique_id=1762149345]
+visible = false
+position = Vector2(-44, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-Characters/Node2D-recruitement" unique_id=1528185305]
+position = Vector2(494, 338.99997)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("20_6or4k")
+
+[node name="Button" type="Button" parent="Node2D-Characters/Node2D-recruitement" unique_id=1578490319]
+offset_left = 782.0
+offset_top = 143.0
+offset_right = 849.0
+offset_bottom = 207.0
+icon = ExtResource("14_xjbmf")
+
+[node name="Label" type="Label" parent="Node2D-Characters/Node2D-recruitement" unique_id=983715683]
+custom_minimum_size = Vector2(0, 40)
+offset_left = 404.0
+offset_top = 153.0
+offset_right = 589.0
+offset_bottom = 193.0
+text = "Recruitement"
+label_settings = SubResource("LabelSettings_4rcfs")
+
+[node name="choices" type="HBoxContainer" parent="Node2D-Characters/Node2D-recruitement" unique_id=558795592]
+offset_left = 145.0
+offset_top = 216.0
+offset_right = 845.0
+offset_bottom = 506.0
+alignment = 1
+
+[node name="choix_1" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=448612537]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+icon = ExtResource("21_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("23_4rcfs")
+
+[node name="portrait" type="Sprite2D" parent="Node2D-Characters/Node2D-recruitement/choices/choix_1" unique_id=288240621]
+position = Vector2(43, 27)
+texture = ExtResource("12_v44oh")
+centered = false
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_1" unique_id=1571187095]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 138.0
+offset_right = 127.0
+offset_bottom = 166.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Jerome"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_1" unique_id=1999131149]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 181.0
+offset_right = 171.0
+offset_bottom = 259.0
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "Speed 1
+Charm 1
+Geek 1"
+label_settings = SubResource("LabelSettings_aoecl")
+horizontal_alignment = 1
+
+[node name="no_choix_1" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=1821825878]
+visible = false
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+disabled = true
+icon = ExtResource("23_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/no_choix_1" unique_id=1537353560]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 118.0
+offset_right = 151.0
+offset_bottom = 183.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "No recruit
+available"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="choix_2" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=1997436396]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+icon = ExtResource("21_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("23_4rcfs")
+id = 1
+
+[node name="portrait" type="Sprite2D" parent="Node2D-Characters/Node2D-recruitement/choices/choix_2" unique_id=3266610]
+position = Vector2(43, 27)
+texture = ExtResource("12_v44oh")
+centered = false
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_2" unique_id=681795539]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 138.0
+offset_right = 127.0
+offset_bottom = 166.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Jerome"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_2" unique_id=2042253444]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 181.0
+offset_right = 171.0
+offset_bottom = 259.0
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "Speed 1
+Charm 1
+Geek 1"
+label_settings = SubResource("LabelSettings_aoecl")
+horizontal_alignment = 1
+
+[node name="no_choix_2" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=1466683992]
+visible = false
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+disabled = true
+icon = ExtResource("23_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/no_choix_2" unique_id=94585900]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 118.0
+offset_right = 151.0
+offset_bottom = 183.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "No recruit
+available"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="choix_3" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=608118147]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+icon = ExtResource("21_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("23_4rcfs")
+id = 2
+
+[node name="portrait" type="Sprite2D" parent="Node2D-Characters/Node2D-recruitement/choices/choix_3" unique_id=393453587]
+position = Vector2(43, 27)
+texture = ExtResource("12_v44oh")
+centered = false
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_3" unique_id=1129283975]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 138.0
+offset_right = 127.0
+offset_bottom = 166.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Jerome"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_3" unique_id=1699230258]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 181.0
+offset_right = 171.0
+offset_bottom = 259.0
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "Speed 1
+Charm 1
+Geek 1"
+label_settings = SubResource("LabelSettings_aoecl")
+horizontal_alignment = 1
+
+[node name="no_choix_3" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=1037342855]
+visible = false
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+disabled = true
+icon = ExtResource("23_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/no_choix_3" unique_id=782277582]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 118.0
+offset_right = 151.0
+offset_bottom = 183.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "No recruit
+available"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer-New-Recruits" type="Timer" parent="Node2D-Characters" unique_id=873466472]
+wait_time = 120.0
+autostart = true
 
 [connection signal="buying" from="." to="Node2D-buyingroom" method="_on_buying"]
+[connection signal="more_money" from="House/Characters/Node2D-Mamie" to="." method="_change_money"]
+[connection signal="pressed" from="House/Characters/Node2D-Mamie/Button" to="House/Characters/Node2D-Mamie" method="_clicked_on_mamy"]
+[connection signal="pressed" from="House/Characters/Node2D-Mamie/MamyTalks/Button" to="House/Characters/Node2D-Mamie" method="_clicked_on_next"]
 [connection signal="bought_room" from="Node2D-buyingroom" to="." method="_bought_room"]
-[connection signal="more_money" from="Node2D-Characters/Node2D-Mamie" to="." method="_change_money"]
-[connection signal="pressed" from="Node2D-Characters/Node2D-Mamie/Button" to="Node2D-Characters/Node2D-Mamie" method="_clicked_on_mamy"]
-[connection signal="pressed" from="Node2D-Characters/Node2D-Mamie/MamyTalks/Button" to="Node2D-Characters/Node2D-Mamie" method="_clicked_on_next"]
+[connection signal="pressed" from="Node2D-Characters/Node2D-counter/Button" to="Node2D-Characters" method="show_hide_char_list"]
+[connection signal="pressed" from="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Label/Button" to="Node2D-Characters" method="show_hide_char_list"]
+[connection signal="pressed" from="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Button-recruit" to="Node2D-Characters" method="show_hide_recruitement"]
+[connection signal="pressed" from="Node2D-Characters/Node2D-recruitement/Button" to="Node2D-Characters" method="show_hide_recruitement"]
+[connection signal="recruit_choice" from="Node2D-Characters/Node2D-recruitement/choices/choix_1" to="Node2D-Characters" method="_has_recruited"]
+[connection signal="recruit_choice" from="Node2D-Characters/Node2D-recruitement/choices/choix_2" to="Node2D-Characters" method="_has_recruited"]
+[connection signal="recruit_choice" from="Node2D-Characters/Node2D-recruitement/choices/choix_3" to="Node2D-Characters" method="_has_recruited"]
