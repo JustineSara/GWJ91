@@ -1,0 +1,236 @@
+[gd_scene format=3 uid="uid://nmjd7vpq04ln"]
+
+[ext_resource type="Texture2D" uid="uid://bul5frgtpml2o" path="res://images/house.png" id="1_bqrvc"]
+[ext_resource type="Script" uid="uid://dyka8yv8sl1fc" path="res://scripts/manager.gd" id="1_unme3"]
+[ext_resource type="Script" uid="uid://le7qxykhmwcb" path="res://scripts/money.gd" id="2_diw26"]
+[ext_resource type="Texture2D" uid="uid://rdgh8isr2qph" path="res://images/room_empty.png" id="2_njam3"]
+[ext_resource type="Texture2D" uid="uid://60jgbsrd034y" path="res://images/room_grandma.png" id="3_diw26"]
+[ext_resource type="Texture2D" uid="uid://ddcxo23rf1up2" path="res://images/goldpiece.png" id="3_dw328"]
+[ext_resource type="Script" uid="uid://dtpd1kllkakrb" path="res://scripts/room.gd" id="4_a47uw"]
+[ext_resource type="Texture2D" uid="uid://u0ppx3xql1n4" path="res://images/room_kitchen.png" id="4_dw328"]
+[ext_resource type="Script" uid="uid://2tw3x0ng2ih5" path="res://scripts/buy_room.gd" id="8_tvpe2"]
+[ext_resource type="Texture2D" uid="uid://c2v6gvslx07b1" path="res://images/room_trainning-dexterity.png" id="9_unme3"]
+[ext_resource type="Script" uid="uid://cgp4p7i0htoc6" path="res://scripts/button_buy_.gd" id="10_ekdpx"]
+[ext_resource type="Script" uid="uid://cy2lq5q8sy1x5" path="res://scripts/characters.gd" id="12_qpcum"]
+[ext_resource type="Texture2D" uid="uid://dgkf5dkc5doyp" path="res://images/char.png" id="12_v44oh"]
+[ext_resource type="Script" uid="uid://c134uud0h463k" path="res://scripts/mamie.gd" id="12_yndtl"]
+[ext_resource type="Texture2D" uid="uid://byewwka6ubnqe" path="res://images/char_mamie.png" id="13_v44oh"]
+[ext_resource type="Texture2D" uid="uid://q3rj721vhq07" path="res://images/chatbubble.png" id="14_qpcum"]
+[ext_resource type="Texture2D" uid="uid://dw8gf3mqb1nsd" path="res://images/button_next.png" id="15_xjbmf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ekdpx"]
+resource_name = "roomcost"
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+outline_size = 20
+
+[sub_resource type="Theme" id="Theme_yndtl"]
+default_font_size = 25
+
+[node name="Node2D" type="Node2D" unique_id=744995314]
+script = ExtResource("1_unme3")
+
+[node name="Sprite2D-Background" type="Sprite2D" parent="." unique_id=794254189]
+position = Vector2(575.78375, 323.665)
+scale = Vector2(1.3518596, 1.2493606)
+texture = ExtResource("1_bqrvc")
+
+[node name="Node2D-Money" type="Node2D" parent="." unique_id=1253729206]
+script = ExtResource("2_diw26")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-Money" unique_id=1750318958]
+position = Vector2(1038.6136, 28)
+scale = Vector2(0.4772728, 0.47727278)
+texture = ExtResource("3_dw328")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D-Money" unique_id=273367329]
+offset_left = 1064.6136
+offset_top = 7.0
+offset_right = 1148.0
+offset_bottom = 46.0
+size_flags_horizontal = 3
+text = "10"
+vertical_alignment = 1
+
+[node name="Node2D-room0" type="Node2D" parent="." unique_id=26311720]
+script = ExtResource("4_a47uw")
+
+[node name="Button" type="Button" parent="Node2D-room0" unique_id=1719415031]
+offset_left = 287.0
+offset_top = 259.0
+offset_right = 527.0
+offset_bottom = 349.0
+
+[node name="Node2D-room1" type="Node2D" parent="." unique_id=319867231]
+script = ExtResource("4_a47uw")
+room_id = 1
+
+[node name="Button" type="Button" parent="Node2D-room1" unique_id=1301931367]
+offset_left = 441.0
+offset_top = 142.0
+offset_right = 681.0
+offset_bottom = 232.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room2" type="Node2D" parent="." unique_id=310682495]
+script = ExtResource("4_a47uw")
+roomtype = "grandma"
+room_id = 2
+
+[node name="Button" type="Button" parent="Node2D-room2" unique_id=1509377667]
+offset_left = 282.0
+offset_top = 363.0
+offset_right = 542.0
+offset_bottom = 469.0
+icon = ExtResource("3_diw26")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Node2D-room3" type="Node2D" parent="." unique_id=1404629822]
+script = ExtResource("4_a47uw")
+room_id = 3
+
+[node name="Button" type="Button" parent="Node2D-room3" unique_id=688786914]
+offset_left = 614.0
+offset_top = 260.0
+offset_right = 854.0
+offset_bottom = 350.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room4" type="Node2D" parent="." unique_id=1770536521]
+script = ExtResource("4_a47uw")
+room_id = 4
+
+[node name="Button" type="Button" parent="Node2D-room4" unique_id=1119171133]
+offset_left = 612.0
+offset_top = 487.0
+offset_right = 852.0
+offset_bottom = 577.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room5" type="Node2D" parent="." unique_id=1378996515]
+script = ExtResource("4_a47uw")
+room_id = 5
+
+[node name="Button" type="Button" parent="Node2D-room5" unique_id=37694504]
+offset_left = 287.0
+offset_top = 489.0
+offset_right = 527.0
+offset_bottom = 579.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room6" type="Node2D" parent="." unique_id=1839851279]
+script = ExtResource("4_a47uw")
+roomtype = "kitchen"
+room_id = 10
+
+[node name="Button" type="Button" parent="Node2D-room6" unique_id=873145973]
+offset_left = 616.0
+offset_top = 365.0
+offset_right = 857.0
+offset_bottom = 472.0
+icon = ExtResource("4_dw328")
+expand_icon = true
+
+[node name="Node2D-buyingroom" type="Node2D" parent="." unique_id=527404512]
+position = Vector2(930, 133)
+script = ExtResource("8_tvpe2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-buyingroom" unique_id=845739527]
+offset_left = 1.0
+offset_right = 201.0
+offset_bottom = 400.0
+
+[node name="Label" type="Label" parent="Node2D-buyingroom/VBoxContainer" unique_id=1312059633]
+layout_mode = 2
+text = "Buy"
+
+[node name="Button-buy-" type="Button" parent="Node2D-buyingroom/VBoxContainer" unique_id=928775392]
+visible = false
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("10_ekdpx")
+
+[node name="Sprite2D-money" type="Sprite2D" parent="Node2D-buyingroom/VBoxContainer/Button-buy-" unique_id=1872449356]
+position = Vector2(2, 5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_dw328")
+centered = false
+
+[node name="Label-cost" type="Label" parent="Node2D-buyingroom/VBoxContainer/Button-buy-/Sprite2D-money" unique_id=152936172]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "5"
+label_settings = SubResource("LabelSettings_ekdpx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D-room" type="Sprite2D" parent="Node2D-buyingroom/VBoxContainer/Button-buy-" unique_id=1816619517]
+position = Vector2(50, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_unme3")
+centered = false
+
+[node name="Node2D-Characters" type="Node2D" parent="." unique_id=1062943203]
+script = ExtResource("12_qpcum")
+
+[node name="Node2D-counter" type="Node2D" parent="Node2D-Characters" unique_id=265222378]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-Characters/Node2D-counter" unique_id=181523955]
+position = Vector2(898, 31)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("12_v44oh")
+
+[node name="Label" type="Label" parent="Node2D-Characters/Node2D-counter" unique_id=1004415243]
+offset_left = 920.0
+offset_top = 18.0
+offset_right = 1000.0
+offset_bottom = 41.0
+text = "0/0"
+metadata/_edit_use_anchors_ = true
+
+[node name="Node2D-Mamie" type="Node2D" parent="Node2D-Characters" unique_id=1932934681]
+script = ExtResource("12_yndtl")
+
+[node name="Button" type="Button" parent="Node2D-Characters/Node2D-Mamie" unique_id=1495138507]
+offset_left = 473.0
+offset_top = 399.0
+offset_right = 518.0
+offset_bottom = 459.0
+icon = ExtResource("13_v44oh")
+flat = true
+expand_icon = true
+
+[node name="MamyTalks" type="Sprite2D" parent="Node2D-Characters/Node2D-Mamie" unique_id=381849412]
+visible = false
+position = Vector2(299, 280)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_qpcum")
+flip_h = true
+
+[node name="Button" type="Button" parent="Node2D-Characters/Node2D-Mamie/MamyTalks" unique_id=123164347]
+offset_left = -162.0
+offset_top = 152.0
+offset_right = 138.0
+offset_bottom = 272.0
+icon = ExtResource("15_xjbmf")
+icon_alignment = 1
+expand_icon = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D-Characters/Node2D-Mamie/MamyTalks" unique_id=2747181]
+offset_left = -208.0
+offset_top = -122.0
+offset_right = 172.0
+offset_bottom = 78.0
+theme = SubResource("Theme_yndtl")
+scroll_active = false
+
+[connection signal="buying" from="." to="Node2D-buyingroom" method="_on_buying"]
+[connection signal="bought_room" from="Node2D-buyingroom" to="." method="_bought_room"]
+[connection signal="more_money" from="Node2D-Characters/Node2D-Mamie" to="." method="_change_money"]
+[connection signal="pressed" from="Node2D-Characters/Node2D-Mamie/Button" to="Node2D-Characters/Node2D-Mamie" method="_clicked_on_mamy"]
+[connection signal="pressed" from="Node2D-Characters/Node2D-Mamie/MamyTalks/Button" to="Node2D-Characters/Node2D-Mamie" method="_clicked_on_next"]
