@@ -1,0 +1,25 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b82c6kklvhimp"]
+
+[ext_resource type="Texture2D" uid="uid://bfkm34snyekwq" path="res://images/border_orange_2.png" id="1_vmxll"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7kdx"]
+atlas = ExtResource("1_vmxll")
+region = Rect2(0, 0, 539, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io0n2"]
+atlas = ExtResource("1_vmxll")
+region = Rect2(0, 208, 539, 192)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_b7kdx")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_io0n2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]

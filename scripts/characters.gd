@@ -8,6 +8,7 @@ var show_list
 var show_recruit
 signal show_character_list(doshow)
 signal show_recruitement(fromwho,doshow)
+signal share_character_data(data)
 
 @onready var charNumLabel = $"Node2D-counter/Label"
 @onready var node_list = $"Node2D-list"
@@ -66,6 +67,8 @@ func _receive_command(dowhat, data):
 			lose_character(data)
 		"char_add":
 			add_character(data)
+		"char_onmission":
+			char_on_mission(data)
 		"max_change":
 			_on_char_number_change(0, data)
 		_:
@@ -85,6 +88,7 @@ func lose_character(data):
 			
 	# update values
 	char_current = char_data.size()
+	share_character_data.emit(char_data)
 	_update_shown_numbers()
 
 
@@ -131,13 +135,27 @@ func add_character(data):
 	data["node-inlist"] = node_list_in.get_node(str(data["name"]))
 	data["node-inlist"].show()
 	
+	# new characters start at home
+	data["where"] = "athome"
+	
 	# add that character's data
 	char_data.append(data.duplicate())
 	
 	# update values
 	char_current = char_data.size()
+	share_character_data.emit(char_data)
 	_update_shown_numbers()
 
+func char_on_mission(cname):
+	for c in char_data:
+		if c["name"] == cname:
+			if c["where"] == "onmission":
+				print("!PROBLEM! sending character ", cname, " on a mission while they are already away!")
+			else:
+				c["where"] = "onmission"
+				c["node-inlist"].get_node("Container/athome").hide()
+				c["node-inlist"].get_node("Container/onmission").show()
+	share_character_data.emit(char_data)
 
 func generate_3profiles():
 	var used_names = []

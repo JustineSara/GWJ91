@@ -17,16 +17,15 @@ var dict_room_cost = {
 }
 
 
-@onready var container = get_node("VBoxContainer")
-@onready var label_norooms = $"VBoxContainer/Label-norooms"
-@onready var v_box_container = $VBoxContainer
+@onready var label_norooms = $"ScrollContainer/VBoxContainer/Label-norooms"
+@onready var container = $"ScrollContainer/VBoxContainer"
+@onready var scroll_container = $ScrollContainer
+@onready var button_buy_model = $"ScrollContainer/VBoxContainer/Button-buy-"
 
 var dict_room_node = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	var button_buy_model = get_node("VBoxContainer/Button-buy-")
-
 	for room_type in dict_room_cost:
 		print(room_type)
 		var new_node = button_buy_model.duplicate()
@@ -40,11 +39,11 @@ func _ready():
 
 func _on_buying(dowhat, new_available_rooms):
 	if dowhat == "hide":
-		v_box_container.hide()
+		scroll_container.hide()
 	elif dowhat == "show":
 		for r in dict_room_node:
 			dict_room_node[r].hide()
-		v_box_container.show()
+		scroll_container.show()
 		if new_available_rooms.size() == 0:
 			print("no rooms to buy")
 			label_norooms.show()
@@ -57,5 +56,5 @@ func _on_buying(dowhat, new_available_rooms):
 
 func _pressed(room_name):
 	print("buying ", room_name )
-	v_box_container.hide()
+	scroll_container.hide()
 	bought_room.emit(room_name, dict_room_cost[room_name])

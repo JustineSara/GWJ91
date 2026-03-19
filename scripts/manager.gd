@@ -8,12 +8,14 @@ signal buying(dowhat, data) # dowhat = hide or show; data = list_available_rooms
 signal change_room(room_id, room_type)
 signal change_char_number(current, max)
 signal characters(dowhat, data)
+signal missions(dowhat, data)
 
 var selected_room
 
 @onready var node_2d_money = $"Node2D-Money"
 @onready var node_2d_characters = $"Node2D-Characters"
 @onready var house = $House
+@onready var node_2d_missions = $"Node2D-Missions"
 
 
 var dict_room_cost = {
@@ -32,14 +34,16 @@ func _ready():
 		change_room.connect(room_nodes[i]._on_room_change)
 	change_char_number.connect(node_2d_characters._on_char_number_change)
 	node_2d_characters.show_character_list.connect(modify_show_left)
+	node_2d_missions.show_mission_list.connect(modify_show_left)
 	node_2d_characters.show_recruitement.connect(modify_show_center)
+	node_2d_missions.show_mission_start.connect(modify_show_center)
 	characters.connect(node_2d_characters._receive_command)
+	missions.connect(node_2d_missions._receive_command)
 	
 	show_center_side()
 	show_left_side()
 
 func _show_buying_menu(room_number):
-	print("bying room for ", str(room_number))
 	selected_room = room_number
 	modify_show_left("buyroom", true)
 
@@ -49,8 +53,6 @@ func _bying_room():
 		buying.emit("hide",null)
 	else:
 		var selected_room_type = room_nodes[selected_room].roomtype
-		print("\t room is ", selected_room_type)
-		print("\tlist rooms before: ", list_available_room)
 		if selected_room_type == "empty":
 			for r in dict_room_cost:
 				if dict_room_cost[r]<= money and r != "empty":
@@ -58,11 +60,9 @@ func _bying_room():
 		else:
 			if money >= dict_room_cost["empty"]:
 				list_available_room.append("empty")
-		print("\tlist rooms after: ", list_available_room)
 		buying.emit("show", list_available_room)
 	
 func _bought_room(room_type, cost):
-	print("bought a ", room_type, " for ", str(cost))
 	_change_money(cost*-1)
 	var previous_room_type = room_nodes[selected_room].roomtype
 	if previous_room_type in room_destroy:
@@ -95,22 +95,31 @@ var room_destroy = {
 
 ####### MANAGE WHAT IS SHOWN #######
 
-
+# left is right in this case -_-
 var show_left = null
 
 func show_left_side():
+	print("\t",show_left)
 	match show_left:
 		"charlist":
 			characters.emit("show", null)
 			buying.emit("hide", null)
+			missions.emit("side-hide", null)
 		"buyroom":
 			characters.emit("hide", null)
+			missions.emit("side-hide", null)
 			_bying_room()
+		"missionlist":
+			characters.emit("hide", null)
+			buying.emit("hide", null)
+			missions.emit("side-show", null)
 		null :
 			characters.emit("hide", null)
 			buying.emit("hide", null)
+			missions.emit("side-hide", null)
 	
 func modify_show_left(fromwho, doshow):
+	print(fromwho, " ", doshow)
 	if fromwho == show_left and !doshow:
 		show_left = null
 	elif doshow:
@@ -124,9 +133,15 @@ func show_center_side():
 		"house":
 			house.show()
 			characters.emit("recruit-hide", null)
+			missions.emit("central-hide", null)
 		"recruitement":
 			house.hide()
 			characters.emit("recruit-show", null)
+			missions.emit("central-hide", null)
+		"missions":
+			house.hide()
+			characters.emit("recruit-hide", null)
+			missions.emit("central-show", null)
 		null :
 			show_center = "house"
 			show_center_side()
