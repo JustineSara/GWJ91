@@ -3,12 +3,15 @@ extends Node2D
 var room_nodes
 
 var money = 5
+var danger_level = 0
+var danger_level_limit = 100
 
 signal buying(dowhat, data) # dowhat = hide or show; data = list_available_rooms
 signal change_room(room_id, room_type)
 signal change_char_number(current, max)
 signal characters(dowhat, data)
 signal missions(dowhat, data)
+signal days(dowhat, data)
 
 var selected_room
 
@@ -16,6 +19,7 @@ var selected_room
 @onready var node_2d_characters = $"Node2D-Characters"
 @onready var house = $House
 @onready var node_2d_missions = $"Node2D-Missions"
+@onready var node_2d_days = $"Node2D-Days"
 
 
 var dict_room_cost = {
@@ -39,6 +43,9 @@ func _ready():
 	node_2d_missions.show_mission_start.connect(modify_show_center)
 	characters.connect(node_2d_characters._receive_command)
 	missions.connect(node_2d_missions._receive_command)
+	node_2d_days.dayends.connect(_day_ends)
+	days.connect(node_2d_days._receive_command)
+	node_2d_days._change_info.connect(_change_info)
 	
 	show_center_side()
 	show_left_side()
@@ -73,12 +80,29 @@ func _bought_room(room_type, cost):
 	selected_room = null
 	_bying_room()
 	
+
+func _change_info(info, add):
+	match info:
+		"money":
+			_change_money(add)
+		"danger":
+			_change_danger_level(add)
+		"day":
+			days.emit("inc_day", 1)
+			modify_show_center("house", true)
+			characters.emit("new_recruit", null)
+		_:
+			print("!! Unknown type of info: ", str(info), " sent to manager")
 	
 func _change_money(add):
 	money = money + add
 	node_2d_money.change_money(money)
 	_bying_room()
 
+func _change_danger_level(add):
+	danger_level += add
+	if danger_level > danger_level_limit:
+		print("DANGER LEVEL LIMIT REACHED!!")
 
 ####### IMPACT FROM ROOMS ########
 
@@ -89,7 +113,7 @@ var room_add = {
 var room_destroy = {
 	"dormitory": func():characters.emit("max_change", -5),
 	"grandma": func():
-				characters.emit("char_delete", ["name", "GrandMa"])
+				characters.emit("char_delete", "GrandMa")
 				characters.emit("max_change", -1)
 }
 
@@ -97,6 +121,7 @@ var room_destroy = {
 
 # left is right in this case -_-
 var show_left = null
+var show_center = "house"
 
 func show_left_side():
 	print("\t",show_left)
@@ -122,11 +147,10 @@ func modify_show_left(fromwho, doshow):
 	print(fromwho, " ", doshow)
 	if fromwho == show_left and !doshow:
 		show_left = null
-	elif doshow:
+	elif doshow and show_center != "dayends":
 		show_left = fromwho
 	show_left_side()
 
-var show_center = "house"
 
 func show_center_side():
 	match show_center:
@@ -134,14 +158,22 @@ func show_center_side():
 			house.show()
 			characters.emit("recruit-hide", null)
 			missions.emit("central-hide", null)
+			days.emit("central-show", false)
 		"recruitement":
 			house.hide()
 			characters.emit("recruit-show", null)
 			missions.emit("central-hide", null)
+			days.emit("central-show", false)
 		"missions":
 			house.hide()
 			characters.emit("recruit-hide", null)
 			missions.emit("central-show", null)
+			days.emit("central-show", false)
+		"dayends":
+			house.hide()
+			characters.emit("recruit-hide", null)
+			missions.emit("central-hide", null)
+			days.emit("central-show", true)
 		null :
 			show_center = "house"
 			show_center_side()
@@ -152,3 +184,11 @@ func modify_show_center(fromwho, doshow):
 	else:
 		show_center = null
 	show_center_side()
+
+func _day_ends():
+	show_left = null
+	show_center = "dayends"
+	
+	show_left_side()
+	show_center_side()
+	missions.emit("end_day", null)

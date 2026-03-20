@@ -4,6 +4,7 @@ var char_current = 0
 var char_max = 1
 var char_data = []
 var recruits_data = []
+var char_left = []
 var show_list
 var show_recruit
 signal show_character_list(doshow)
@@ -39,7 +40,6 @@ func _ready():
 	nodes_recruit_nochoices = node_2d_recruitement.find_children("no_choix_*")
 	generate_3profiles()
 	recruits_data_2_view()
-	get_node("Timer-New-Recruits").timeout.connect(time_for_new_recruits)
 
 func _on_char_number_change(add_to_current, add_to_max):
 	# TODO : change this so it's only the max being handled here
@@ -69,21 +69,23 @@ func _receive_command(dowhat, data):
 			add_character(data)
 		"char_onmission":
 			char_on_mission(data)
+		"char_backhome":
+			char_back_home(data)
 		"max_change":
 			_on_char_number_change(0, data)
+		"new_recruit":
+			time_for_new_recruits()
 		_:
 			print("!! Unkown command: ", str(dowhat), " sent to characters.gd!")
 
 
-func lose_character(data):
-	# data is a list of two elements:
-	# 0 = key on which to find the character
-	# 1 = value for this character
+func lose_character(cname):
 	
-	for c in char_data:
-		if c[data[0]] == data[1]:
-			c["node-inlist"].queue_free()
-			char_data.erase(c)
+	for i in range(char_data.size()):
+		if char_data[i]["name"] == cname:
+			char_left.append(cname)
+			char_data[i]["node-inlist"].queue_free()
+			char_data.pop_at(i)
 			break
 			
 	# update values
@@ -157,6 +159,17 @@ func char_on_mission(cname):
 				c["node-inlist"].get_node("Container/onmission").show()
 	share_character_data.emit(char_data)
 
+func char_back_home(cname):
+	for c in char_data:
+		if c["name"] == cname:
+			if c["where"] == "athome":
+				print("!PROBLEM! the character ", cname, " is already home, why are they coming back?!")
+			else:
+				c["where"] = "athome"
+				c["node-inlist"].get_node("Container/athome").show()
+				c["node-inlist"].get_node("Container/onmission").hide()
+	share_character_data.emit(char_data)
+
 func generate_3profiles():
 	var used_names = []
 	for c in char_data:
@@ -166,10 +179,7 @@ func generate_3profiles():
 	
 	for i in range(3):
 		var name = ""
-		while name == "" or name in used_names:
-			print("in generate_3profiles")
-			print("\t\t", used_names)
-			print("\t\t", available_names)
+		while name == "" or name in used_names or name in char_left:
 			available_names.erase(name)
 			if available_names.size()==0:
 				name = "_NOT_A_NAME_"

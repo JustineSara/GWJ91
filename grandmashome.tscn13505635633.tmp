@@ -1,0 +1,1322 @@
+[gd_scene format=3 uid="uid://nmjd7vpq04ln"]
+
+[ext_resource type="Texture2D" uid="uid://bul5frgtpml2o" path="res://images/house.png" id="1_bqrvc"]
+[ext_resource type="Script" uid="uid://dyka8yv8sl1fc" path="res://scripts/manager.gd" id="1_unme3"]
+[ext_resource type="Texture2D" uid="uid://d2o2afc1foajd" path="res://images/black.png" id="2_6or4k"]
+[ext_resource type="Script" uid="uid://le7qxykhmwcb" path="res://scripts/money.gd" id="2_diw26"]
+[ext_resource type="Texture2D" uid="uid://rdgh8isr2qph" path="res://images/room_empty.png" id="2_njam3"]
+[ext_resource type="Texture2D" uid="uid://60jgbsrd034y" path="res://images/room_grandma.png" id="3_diw26"]
+[ext_resource type="Texture2D" uid="uid://ddcxo23rf1up2" path="res://images/goldpiece.png" id="3_dw328"]
+[ext_resource type="Script" uid="uid://dtpd1kllkakrb" path="res://scripts/room.gd" id="4_a47uw"]
+[ext_resource type="Texture2D" uid="uid://u0ppx3xql1n4" path="res://images/room_kitchen.png" id="4_dw328"]
+[ext_resource type="Script" uid="uid://2tw3x0ng2ih5" path="res://scripts/buy_room.gd" id="8_tvpe2"]
+[ext_resource type="Texture2D" uid="uid://c2v6gvslx07b1" path="res://images/room_trainning-dexterity.png" id="9_unme3"]
+[ext_resource type="Script" uid="uid://cgp4p7i0htoc6" path="res://scripts/button_buy_.gd" id="10_ekdpx"]
+[ext_resource type="Script" uid="uid://cy2lq5q8sy1x5" path="res://scripts/characters.gd" id="12_qpcum"]
+[ext_resource type="SpriteFrames" uid="uid://dca7kmbe1k7d4" path="res://images/char01.tres" id="12_sgf5r"]
+[ext_resource type="Texture2D" uid="uid://dgkf5dkc5doyp" path="res://images/char.png" id="12_v44oh"]
+[ext_resource type="Script" uid="uid://c134uud0h463k" path="res://scripts/mamie.gd" id="12_yndtl"]
+[ext_resource type="Texture2D" uid="uid://byewwka6ubnqe" path="res://images/char_mamie.png" id="13_v44oh"]
+[ext_resource type="Texture2D" uid="uid://q3rj721vhq07" path="res://images/chatbubble.png" id="14_qpcum"]
+[ext_resource type="Texture2D" uid="uid://blbkng8t3cgm0" path="res://images/button_cross.png" id="14_xjbmf"]
+[ext_resource type="Texture2D" uid="uid://bx38ih6s6p8x1" path="res://images/button_recruit.png" id="15_3t1rs"]
+[ext_resource type="Texture2D" uid="uid://dw8gf3mqb1nsd" path="res://images/button_next.png" id="15_xjbmf"]
+[ext_resource type="Texture2D" uid="uid://y5ndmf3evc0k" path="res://images/cadreblanc.png" id="20_6or4k"]
+[ext_resource type="Texture2D" uid="uid://g1w68w27uk05" path="res://images/button_blue.png" id="21_kn32w"]
+[ext_resource type="Texture2D" uid="uid://5aix5s2nv5b1" path="res://images/char_at_home.png" id="22_v0tuk"]
+[ext_resource type="Script" uid="uid://bx7je7qfcuds2" path="res://scripts/button_recruit_.gd" id="23_4rcfs"]
+[ext_resource type="Texture2D" uid="uid://lv1qobla27v1" path="res://images/button_grey.png" id="23_kn32w"]
+[ext_resource type="Texture2D" uid="uid://1ev0yx1d5b" path="res://images/char_on_a_mission.png" id="23_wk2g6"]
+[ext_resource type="Script" uid="uid://djjjbqu2rct0s" path="res://scripts/missions.gd" id="26_aaiig"]
+[ext_resource type="Texture2D" uid="uid://cqqnp12bq4lud" path="res://images/thieves_mask.png" id="26_aoecl"]
+[ext_resource type="Texture2D" uid="uid://d3uj8lkosrf03" path="res://images/button_mission.png" id="28_cvtcd"]
+[ext_resource type="Texture2D" uid="uid://d3u3ipyj7ela8" path="res://images/mission_pickpocket.png" id="29_epvjq"]
+[ext_resource type="Texture2D" uid="uid://bpfy1stxx7nf" path="res://images/clock.png" id="30_epvjq"]
+[ext_resource type="Script" uid="uid://d1er2l1pw5qvo" path="res://scripts/button_select_mission_.gd" id="30_odl2k"]
+[ext_resource type="Texture2D" uid="uid://1v6omsfxxq7k" path="res://images/risk.png" id="31_f6sn8"]
+[ext_resource type="SpriteFrames" uid="uid://b82c6kklvhimp" path="res://images/orange_borders.tres" id="32_f6sn8"]
+[ext_resource type="Script" uid="uid://b3w2k82b8xlyf" path="res://scripts/button_select_character_.gd" id="36_wk2g6"]
+[ext_resource type="Script" uid="uid://c85pt4y6whry4" path="res://scripts/days.gd" id="37_2ku1c"]
+[ext_resource type="Texture2D" uid="uid://c21hc6on1gw12" path="res://images/button_nextday.png" id="37_knm5s"]
+[ext_resource type="Texture2D" uid="uid://col40rnht801i" path="res://images/button_check.png" id="38_knm5s"]
+[ext_resource type="Script" uid="uid://c085800q46ihn" path="res://scripts/button_ok_mission_.gd" id="40_ol36p"]
+
+[sub_resource type="Theme" id="Theme_yndtl"]
+default_font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_qpcum"]
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_ekdpx"]
+resource_name = "roomcost"
+font_size = 50
+font_color = Color(0, 0, 0, 1)
+outline_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_xjbmf"]
+font_size = 14
+
+[sub_resource type="Theme" id="Theme_rpk8g"]
+default_font_size = 11
+
+[sub_resource type="LabelSettings" id="LabelSettings_4rcfs"]
+font_size = 28
+
+[sub_resource type="LabelSettings" id="LabelSettings_sgf5r"]
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_aoecl"]
+font_size = 17
+
+[sub_resource type="LabelSettings" id="LabelSettings_aaiig"]
+font_size = 15
+
+[sub_resource type="LabelSettings" id="LabelSettings_epvjq"]
+font_size = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ku1c"]
+font_color = Color(0.31223068, 0.8703781, 0.4231268, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_knm5s"]
+font_size = 12
+
+[node name="Node2D" type="Node2D" unique_id=744995314]
+script = ExtResource("1_unme3")
+
+[node name="BlackBackground" type="Sprite2D" parent="." unique_id=674590165]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_6or4k")
+centered = false
+
+[node name="House" type="Node2D" parent="." unique_id=348313176]
+visible = false
+position = Vector2(-64, 0)
+
+[node name="Sprite2D-Background" type="Sprite2D" parent="House" unique_id=794254189]
+position = Vector2(575.78375, 323.665)
+scale = Vector2(1.3518596, 1.2493606)
+texture = ExtResource("1_bqrvc")
+
+[node name="room" type="Node2D" parent="House" unique_id=1818825851]
+
+[node name="Node2D-room0" type="Node2D" parent="House/room" unique_id=26311720]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+
+[node name="Button" type="Button" parent="House/room/Node2D-room0" unique_id=1719415031]
+offset_left = 287.0
+offset_top = 259.0
+offset_right = 527.0
+offset_bottom = 349.0
+
+[node name="Node2D-room1" type="Node2D" parent="House/room" unique_id=319867231]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+room_id = 1
+
+[node name="Button" type="Button" parent="House/room/Node2D-room1" unique_id=1301931367]
+offset_left = 441.0
+offset_top = 142.0
+offset_right = 681.0
+offset_bottom = 232.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room2" type="Node2D" parent="House/room" unique_id=310682495]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+roomtype = "grandma"
+room_id = 2
+
+[node name="Button" type="Button" parent="House/room/Node2D-room2" unique_id=1509377667]
+offset_left = 282.0
+offset_top = 363.0
+offset_right = 542.0
+offset_bottom = 469.0
+icon = ExtResource("3_diw26")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Node2D-room3" type="Node2D" parent="House/room" unique_id=1404629822]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+room_id = 3
+
+[node name="Button" type="Button" parent="House/room/Node2D-room3" unique_id=688786914]
+offset_left = 614.0
+offset_top = 260.0
+offset_right = 854.0
+offset_bottom = 350.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room4" type="Node2D" parent="House/room" unique_id=1770536521]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+room_id = 4
+
+[node name="Button" type="Button" parent="House/room/Node2D-room4" unique_id=1119171133]
+offset_left = 612.0
+offset_top = 487.0
+offset_right = 852.0
+offset_bottom = 577.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room5" type="Node2D" parent="House/room" unique_id=1378996515]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+room_id = 5
+
+[node name="Button" type="Button" parent="House/room/Node2D-room5" unique_id=37694504]
+offset_left = 287.0
+offset_top = 489.0
+offset_right = 527.0
+offset_bottom = 579.0
+icon = ExtResource("2_njam3")
+
+[node name="Node2D-room6" type="Node2D" parent="House/room" unique_id=1839851279]
+position = Vector2(6.1035156e-05, 3.0517578e-05)
+scale = Vector2(0.99999994, 1)
+script = ExtResource("4_a47uw")
+roomtype = "kitchen"
+room_id = 10
+
+[node name="Button" type="Button" parent="House/room/Node2D-room6" unique_id=873145973]
+offset_left = 616.0
+offset_top = 365.0
+offset_right = 857.0
+offset_bottom = 472.0
+icon = ExtResource("4_dw328")
+expand_icon = true
+
+[node name="Characters" type="Node2D" parent="House" unique_id=1511466883]
+
+[node name="Node2D-Mamie" type="Node2D" parent="House/Characters" unique_id=1932934681]
+script = ExtResource("12_yndtl")
+
+[node name="Button" type="Button" parent="House/Characters/Node2D-Mamie" unique_id=1495138507]
+offset_left = 473.0
+offset_top = 399.0
+offset_right = 518.0
+offset_bottom = 459.0
+icon = ExtResource("13_v44oh")
+flat = true
+expand_icon = true
+
+[node name="MamyTalks" type="Sprite2D" parent="House/Characters/Node2D-Mamie" unique_id=381849412]
+visible = false
+position = Vector2(299, 280)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("14_qpcum")
+flip_h = true
+
+[node name="Button" type="Button" parent="House/Characters/Node2D-Mamie/MamyTalks" unique_id=123164347]
+offset_left = -162.0
+offset_top = 152.0
+offset_right = 138.0
+offset_bottom = 272.0
+icon = ExtResource("15_xjbmf")
+icon_alignment = 1
+expand_icon = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="House/Characters/Node2D-Mamie/MamyTalks" unique_id=2747181]
+offset_left = -208.0
+offset_top = -122.0
+offset_right = 172.0
+offset_bottom = 78.0
+theme = SubResource("Theme_yndtl")
+scroll_active = false
+
+[node name="Node2D" type="Node2D" parent="House/Characters" unique_id=1009387990]
+visible = false
+position = Vector2(572, 420)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="House/Characters/Node2D" unique_id=1234127151]
+scale = Vector2(0.3, 0.3)
+sprite_frames = ExtResource("12_sgf5r")
+animation = &"move"
+autoplay = "move"
+frame_progress = 0.49183717
+
+[node name="Node2D-Money" type="Node2D" parent="." unique_id=1253729206]
+script = ExtResource("2_diw26")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-Money" unique_id=1750318958]
+position = Vector2(1038.6136, 28)
+scale = Vector2(0.4772728, 0.47727278)
+texture = ExtResource("3_dw328")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D-Money" unique_id=273367329]
+offset_left = 1064.6136
+offset_top = 7.0
+offset_right = 1148.0
+offset_bottom = 46.0
+size_flags_horizontal = 3
+text = "10"
+vertical_alignment = 1
+
+[node name="Node2D-buyingroom" type="Node2D" parent="." unique_id=527404512]
+position = Vector2(881, 91)
+script = ExtResource("8_tvpe2")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Node2D-buyingroom" unique_id=1871505284]
+visible = false
+offset_right = 230.0
+offset_bottom = 400.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-buyingroom/ScrollContainer" unique_id=845739527]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Node2D-buyingroom/ScrollContainer/VBoxContainer" unique_id=1312059633]
+layout_mode = 2
+text = "Buying new rooms"
+label_settings = SubResource("LabelSettings_qpcum")
+
+[node name="Button-buy-" type="Button" parent="Node2D-buyingroom/ScrollContainer/VBoxContainer" unique_id=928775392]
+visible = false
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("10_ekdpx")
+
+[node name="Sprite2D-money" type="Sprite2D" parent="Node2D-buyingroom/ScrollContainer/VBoxContainer/Button-buy-" unique_id=1872449356]
+position = Vector2(2, 5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_dw328")
+centered = false
+
+[node name="Label-cost" type="Label" parent="Node2D-buyingroom/ScrollContainer/VBoxContainer/Button-buy-/Sprite2D-money" unique_id=152936172]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "5"
+label_settings = SubResource("LabelSettings_ekdpx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D-room" type="Sprite2D" parent="Node2D-buyingroom/ScrollContainer/VBoxContainer/Button-buy-" unique_id=1816619517]
+position = Vector2(50, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_unme3")
+centered = false
+
+[node name="Label-norooms" type="RichTextLabel" parent="Node2D-buyingroom/ScrollContainer/VBoxContainer" unique_id=1959286798]
+visible = false
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+bbcode_enabled = true
+text = "
+[i]no rooms available at the moment[/i]"
+autowrap_mode = 2
+
+[node name="Node2D-Characters" type="Node2D" parent="." unique_id=1062943203]
+script = ExtResource("12_qpcum")
+
+[node name="Node2D-counter" type="Node2D" parent="Node2D-Characters" unique_id=265222378]
+
+[node name="Button" type="Button" parent="Node2D-Characters/Node2D-counter" unique_id=1570012502]
+offset_left = 875.0
+offset_top = 8.0
+offset_right = 1010.0
+offset_bottom = 53.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-Characters/Node2D-counter" unique_id=181523955]
+position = Vector2(898, 31)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("12_v44oh")
+
+[node name="Label" type="Label" parent="Node2D-Characters/Node2D-counter" unique_id=1004415243]
+offset_left = 920.0
+offset_top = 18.0
+offset_right = 1000.0
+offset_bottom = 41.0
+text = "0/0"
+metadata/_edit_use_anchors_ = true
+
+[node name="Node2D-list" type="Node2D" parent="Node2D-Characters" unique_id=901966682]
+visible = false
+position = Vector2(895, 98)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Node2D-Characters/Node2D-list" unique_id=213802977]
+custom_minimum_size = Vector2(230, 0)
+offset_left = -11.0
+offset_top = -2.0
+offset_right = 219.0
+offset_bottom = 398.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-Characters/Node2D-list/ScrollContainer" unique_id=1730118735]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer" unique_id=297009377]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Friends at Home"
+label_settings = SubResource("LabelSettings_qpcum")
+
+[node name="Button" type="Button" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Label" unique_id=1074554894]
+custom_minimum_size = Vector2(30, 30)
+layout_direction = 3
+layout_mode = 0
+offset_left = 20.0
+offset_right = 50.0
+offset_bottom = 30.0
+icon = ExtResource("14_xjbmf")
+expand_icon = true
+
+[node name="Label-nofriends" type="RichTextLabel" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer" unique_id=743232238]
+visible = false
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+bbcode_enabled = true
+text = "[i]no friends, you might want to recruit[/i]"
+autowrap_mode = 2
+
+[node name="Button-recruit" type="Button" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer" unique_id=191032319]
+visible = false
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+icon = ExtResource("15_3t1rs")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Control" type="Control" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer" unique_id=897244800]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Friend-model" type="HBoxContainer" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer" unique_id=1016307774]
+custom_minimum_size = Vector2(0, 45)
+layout_direction = 2
+layout_mode = 2
+
+[node name="Container" type="Control" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model" unique_id=1463592977]
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+
+[node name="athome" type="Sprite2D" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model/Container" unique_id=1221716712]
+scale = Vector2(0.19, 0.19)
+texture = ExtResource("22_v0tuk")
+centered = false
+
+[node name="onmission" type="Sprite2D" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model/Container" unique_id=2124595602]
+visible = false
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("23_wk2g6")
+centered = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model" unique_id=2036117982]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model/VBoxContainer" unique_id=650608471]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Jerome"
+label_settings = SubResource("LabelSettings_xjbmf")
+horizontal_alignment = 2
+
+[node name="Stats" type="RichTextLabel" parent="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Friend-model/VBoxContainer" unique_id=1002214064]
+layout_mode = 2
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "Speed 1    Charm 1    Geek 1"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="Node2D-recruitement" type="Node2D" parent="Node2D-Characters" unique_id=1762149345]
+visible = false
+position = Vector2(-44, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-Characters/Node2D-recruitement" unique_id=1528185305]
+position = Vector2(494, 338.99997)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("20_6or4k")
+
+[node name="Button" type="Button" parent="Node2D-Characters/Node2D-recruitement" unique_id=1578490319]
+offset_left = 782.0
+offset_top = 143.0
+offset_right = 849.0
+offset_bottom = 207.0
+icon = ExtResource("14_xjbmf")
+
+[node name="Label" type="Label" parent="Node2D-Characters/Node2D-recruitement" unique_id=983715683]
+custom_minimum_size = Vector2(0, 40)
+offset_left = 404.0
+offset_top = 153.0
+offset_right = 589.0
+offset_bottom = 193.0
+text = "Recruitement"
+label_settings = SubResource("LabelSettings_4rcfs")
+
+[node name="choices" type="HBoxContainer" parent="Node2D-Characters/Node2D-recruitement" unique_id=558795592]
+offset_left = 145.0
+offset_top = 216.0
+offset_right = 845.0
+offset_bottom = 506.0
+alignment = 1
+
+[node name="choix_1" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=448612537]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+icon = ExtResource("21_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("23_4rcfs")
+
+[node name="portrait" type="Sprite2D" parent="Node2D-Characters/Node2D-recruitement/choices/choix_1" unique_id=288240621]
+position = Vector2(43, 27)
+texture = ExtResource("12_v44oh")
+centered = false
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_1" unique_id=1571187095]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 138.0
+offset_right = 127.0
+offset_bottom = 166.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Jerome"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_1" unique_id=1999131149]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 181.0
+offset_right = 171.0
+offset_bottom = 259.0
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "Speed 1
+Charm 1
+Geek 1"
+label_settings = SubResource("LabelSettings_aoecl")
+horizontal_alignment = 1
+
+[node name="no_choix_1" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=1821825878]
+visible = false
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+disabled = true
+icon = ExtResource("23_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/no_choix_1" unique_id=1537353560]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 118.0
+offset_right = 151.0
+offset_bottom = 183.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "No recruit
+available"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="choix_2" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=1997436396]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+icon = ExtResource("21_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("23_4rcfs")
+id = 1
+
+[node name="portrait" type="Sprite2D" parent="Node2D-Characters/Node2D-recruitement/choices/choix_2" unique_id=3266610]
+position = Vector2(43, 27)
+texture = ExtResource("12_v44oh")
+centered = false
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_2" unique_id=681795539]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 138.0
+offset_right = 127.0
+offset_bottom = 166.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Jerome"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_2" unique_id=2042253444]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 181.0
+offset_right = 171.0
+offset_bottom = 259.0
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "Speed 1
+Charm 1
+Geek 1"
+label_settings = SubResource("LabelSettings_aoecl")
+horizontal_alignment = 1
+
+[node name="no_choix_2" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=1466683992]
+visible = false
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+disabled = true
+icon = ExtResource("23_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/no_choix_2" unique_id=94585900]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 118.0
+offset_right = 151.0
+offset_bottom = 183.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "No recruit
+available"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="choix_3" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=608118147]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+icon = ExtResource("21_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+script = ExtResource("23_4rcfs")
+id = 2
+
+[node name="portrait" type="Sprite2D" parent="Node2D-Characters/Node2D-recruitement/choices/choix_3" unique_id=393453587]
+position = Vector2(43, 27)
+texture = ExtResource("12_v44oh")
+centered = false
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_3" unique_id=1129283975]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 138.0
+offset_right = 127.0
+offset_bottom = 166.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Jerome"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/choix_3" unique_id=1699230258]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 181.0
+offset_right = 171.0
+offset_bottom = 259.0
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "Speed 1
+Charm 1
+Geek 1"
+label_settings = SubResource("LabelSettings_aoecl")
+horizontal_alignment = 1
+
+[node name="no_choix_3" type="Button" parent="Node2D-Characters/Node2D-recruitement/choices" unique_id=1037342855]
+visible = false
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 2
+disabled = true
+icon = ExtResource("23_kn32w")
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="Name" type="Label" parent="Node2D-Characters/Node2D-recruitement/choices/no_choix_3" unique_id=782277582]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 118.0
+offset_right = 151.0
+offset_bottom = 183.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "No recruit
+available"
+label_settings = SubResource("LabelSettings_sgf5r")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Node2D-Missions" type="Node2D" parent="." unique_id=2034583842]
+script = ExtResource("26_aaiig")
+
+[node name="Node2D-counter" type="Node2D" parent="Node2D-Missions" unique_id=1150541058]
+position = Vector2(640, 0)
+
+[node name="Button" type="Button" parent="Node2D-Missions/Node2D-counter" unique_id=1412121131]
+offset_top = 12.0
+offset_right = 200.0
+offset_bottom = 57.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-Missions/Node2D-counter" unique_id=203168987]
+position = Vector2(45, 35)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("26_aoecl")
+
+[node name="Label" type="Label" parent="Node2D-Missions/Node2D-counter" unique_id=1905229875]
+offset_left = 93.0
+offset_top = 22.0
+offset_right = 174.0
+offset_bottom = 45.0
+text = "0 missions"
+metadata/_edit_use_anchors_ = true
+
+[node name="Node2D-sidepanel" type="Node2D" parent="Node2D-Missions" unique_id=2037998807]
+visible = false
+position = Vector2(889, 97)
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Node2D-Missions/Node2D-sidepanel" unique_id=726452042]
+custom_minimum_size = Vector2(230, 0)
+offset_left = -11.0
+offset_top = -2.0
+offset_right = 219.0
+offset_bottom = 398.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer" unique_id=217624471]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer" unique_id=1674472016]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Missions"
+label_settings = SubResource("LabelSettings_qpcum")
+
+[node name="Button" type="Button" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Label" unique_id=1978290175]
+custom_minimum_size = Vector2(30, 30)
+layout_direction = 3
+layout_mode = 0
+offset_left = 20.0
+offset_right = 50.0
+offset_bottom = 30.0
+icon = ExtResource("14_xjbmf")
+expand_icon = true
+
+[node name="Label-nomissions" type="RichTextLabel" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer" unique_id=934243051]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+bbcode_enabled = true
+text = "[i]no missions in progress[/i]"
+autowrap_mode = 2
+
+[node name="Button-startmission" type="Button" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer" unique_id=1137848094]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+icon = ExtResource("28_cvtcd")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Control" type="Control" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer" unique_id=1933612722]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Missions-model" type="HBoxContainer" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer" unique_id=1816221180]
+custom_minimum_size = Vector2(0, 45)
+layout_direction = 2
+layout_mode = 2
+
+[node name="Container" type="Control" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Missions-model" unique_id=753963993]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="Portrait" type="Sprite2D" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Missions-model/Container" unique_id=1912159539]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("29_epvjq")
+centered = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Missions-model" unique_id=537742592]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Name" type="Label" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Missions-model/VBoxContainer" unique_id=1461587606]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Pickpocketing"
+label_settings = SubResource("LabelSettings_xjbmf")
+horizontal_alignment = 2
+
+[node name="Stats" type="RichTextLabel" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Missions-model/VBoxContainer" unique_id=1740248525]
+layout_mode = 2
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "time: 1 day left
+who: Jerome"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="Node2D-centralpanel" type="Node2D" parent="Node2D-Missions" unique_id=1480612170]
+visible = false
+position = Vector2(69, 88)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel" unique_id=2090023450]
+position = Vector2(383, 262.99997)
+scale = Vector2(0.85, 1)
+texture = ExtResource("20_6or4k")
+
+[node name="Button-close" type="Button" parent="Node2D-Missions/Node2D-centralpanel" unique_id=1163504694]
+offset_left = 671.17505
+offset_top = 31.62503
+offset_right = 738.17505
+offset_bottom = 95.62503
+icon = ExtResource("14_xjbmf")
+
+[node name="Label" type="Label" parent="Node2D-Missions/Node2D-centralpanel" unique_id=1205304725]
+custom_minimum_size = Vector2(0, 40)
+offset_left = 293.17502
+offset_top = 41.62503
+offset_right = 478.17502
+offset_bottom = 81.62503
+text = "Start Missions"
+label_settings = SubResource("LabelSettings_4rcfs")
+
+[node name="Sprite2D-missionbox" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel" unique_id=1601022722]
+position = Vector2(210, 270)
+scale = Vector2(0.35, 0.6)
+texture = ExtResource("20_6or4k")
+flip_h = true
+flip_v = true
+
+[node name="Label2" type="Label" parent="Node2D-Missions/Node2D-centralpanel" unique_id=2131856263]
+offset_left = 62.0
+offset_top = 137.0
+offset_right = 357.0
+offset_bottom = 167.0
+text = "Select a mission"
+label_settings = SubResource("LabelSettings_aaiig")
+horizontal_alignment = 1
+
+[node name="VScrollBar" type="ScrollContainer" parent="Node2D-Missions/Node2D-centralpanel" unique_id=1888900818]
+offset_left = 83.0
+offset_top = 171.0
+offset_right = 343.0
+offset_bottom = 401.0
+
+[node name="MissionContainer" type="VBoxContainer" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar" unique_id=939131737]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="mission-ref" type="Control" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer" unique_id=984248644]
+visible = false
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+metadata/name = "pickpocket @ the market"
+metadata/days_left = 1
+metadata/risk = 1
+metadata/reward = 1
+metadata/CoolDown = 1
+metadata/id = 0
+
+[node name="Button" type="Button" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=1617218683]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 70.0
+script = ExtResource("30_odl2k")
+
+[node name="Portrait" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=408203548]
+position = Vector2(1, 10)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("29_epvjq")
+centered = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=207953893]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 5.0
+offset_right = 242.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Name" type="Label" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref/VBoxContainer" unique_id=1812012581]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Pickpocket @ the market"
+label_settings = SubResource("LabelSettings_xjbmf")
+horizontal_alignment = 2
+
+[node name="Detail" type="Label" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref/VBoxContainer" unique_id=1140253899]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "blablabla details"
+label_settings = SubResource("LabelSettings_epvjq")
+
+[node name="Time-img" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=761276467]
+position = Vector2(60, 43)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("30_epvjq")
+centered = false
+
+[node name="Time" type="Label" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=1381016699]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 43.0
+offset_right = 103.0
+offset_bottom = 63.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "10"
+label_settings = SubResource("LabelSettings_xjbmf")
+
+[node name="risk3" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=552858980]
+position = Vector2(106, 41)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("31_f6sn8")
+centered = false
+
+[node name="risk1" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=73112064]
+position = Vector2(128, 41)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("31_f6sn8")
+centered = false
+flip_v = true
+
+[node name="risk2" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=944836397]
+position = Vector2(151, 42)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("31_f6sn8")
+centered = false
+
+[node name="reward1" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=508455705]
+position = Vector2(184, 46)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_dw328")
+centered = false
+
+[node name="reward2" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=513399171]
+position = Vector2(203, 46)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_dw328")
+centered = false
+
+[node name="reward3" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=662366109]
+position = Vector2(222, 47)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("3_dw328")
+centered = false
+
+[node name="selected" type="AnimatedSprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=919413117]
+visible = false
+position = Vector2(-1.0000002, 2)
+scale = Vector2(0.47, 0.35)
+sprite_frames = ExtResource("32_f6sn8")
+autoplay = "default"
+frame_progress = 0.8905895
+centered = false
+
+[node name="Sprite2D-characterbox" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel" unique_id=19355608]
+position = Vector2(570, 270)
+scale = Vector2(0.35, 0.6)
+texture = ExtResource("20_6or4k")
+flip_v = true
+
+[node name="Label3" type="Label" parent="Node2D-Missions/Node2D-centralpanel" unique_id=1962536791]
+offset_left = 424.0
+offset_top = 137.0
+offset_right = 719.0
+offset_bottom = 167.0
+text = "Select a character for the mission"
+label_settings = SubResource("LabelSettings_aaiig")
+horizontal_alignment = 1
+
+[node name="VScrollBar2" type="ScrollContainer" parent="Node2D-Missions/Node2D-centralpanel" unique_id=1570131655]
+offset_left = 440.0
+offset_top = 167.0
+offset_right = 700.0
+offset_bottom = 397.0
+
+[node name="CharacterContainer" type="VBoxContainer" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar2" unique_id=1455693209]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="char-ref" type="Control" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar2/CharacterContainer" unique_id=2086587003]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+metadata/name = "pickpocket @ the market"
+metadata/days_left = 1
+metadata/risk = 1
+metadata/reward = 1
+metadata/CoolDown = 1
+metadata/id = 0
+
+[node name="Button" type="Button" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar2/CharacterContainer/char-ref" unique_id=775372]
+layout_mode = 0
+offset_right = 260.0
+offset_bottom = 60.0
+script = ExtResource("36_wk2g6")
+
+[node name="Friend-model" type="HBoxContainer" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar2/CharacterContainer/char-ref" unique_id=950800972]
+custom_minimum_size = Vector2(0, 45)
+layout_direction = 2
+layout_mode = 0
+offset_left = 3.0
+offset_top = 7.0
+offset_right = 253.0
+offset_bottom = 52.0
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="Container" type="Control" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar2/CharacterContainer/char-ref/Friend-model" unique_id=1412933488]
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="char" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar2/CharacterContainer/char-ref/Friend-model/Container" unique_id=89981289]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("12_v44oh")
+centered = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar2/CharacterContainer/char-ref/Friend-model" unique_id=534587343]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="Name" type="Label" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar2/CharacterContainer/char-ref/Friend-model/VBoxContainer" unique_id=1743376115]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Jerome"
+label_settings = SubResource("LabelSettings_xjbmf")
+horizontal_alignment = 2
+
+[node name="Stats" type="RichTextLabel" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar2/CharacterContainer/char-ref/Friend-model/VBoxContainer" unique_id=2056711737]
+layout_mode = 2
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "Speed 1    Charm 1    Geek 1"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="selected" type="AnimatedSprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar2/CharacterContainer/char-ref" unique_id=1306186397]
+position = Vector2(-1.0000002, 2)
+scale = Vector2(0.48, 0.3)
+sprite_frames = ExtResource("32_f6sn8")
+autoplay = "default"
+frame_progress = 0.45870164
+centered = false
+
+[node name="Button-startmission" type="Button" parent="Node2D-Missions/Node2D-centralpanel" unique_id=1990236919]
+offset_left = 272.0
+offset_top = 421.0
+offset_right = 472.0
+offset_bottom = 501.0
+icon = ExtResource("28_cvtcd")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Node2D-Days" type="Node2D" parent="." unique_id=30286064]
+script = ExtResource("37_2ku1c")
+
+[node name="Button" type="Button" parent="Node2D-Days" unique_id=1128358286]
+visible = false
+offset_left = 815.0
+offset_top = 506.0
+offset_right = 1135.0
+offset_bottom = 596.0
+icon = ExtResource("37_knm5s")
+expand_icon = true
+
+[node name="Node2D-centralpanel" type="Node2D" parent="Node2D-Days" unique_id=448737534]
+position = Vector2(45, 61)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel" unique_id=517584566]
+scale = Vector2(1.25, 1.15)
+texture = ExtResource("20_6or4k")
+centered = false
+flip_v = true
+
+[node name="Label" type="Label" parent="Node2D-Days/Node2D-centralpanel" unique_id=1969599780]
+custom_minimum_size = Vector2(0, 40)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 427.0
+offset_top = 23.0
+offset_right = 718.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "Friends coming back from their missions"
+label_settings = SubResource("LabelSettings_4rcfs")
+horizontal_alignment = 1
+
+[node name="Button-checkall" type="Button" parent="Node2D-Days/Node2D-centralpanel" unique_id=882775489]
+offset_left = 955.0
+offset_top = 16.0
+offset_right = 1055.0
+offset_bottom = 66.0
+icon = ExtResource("38_knm5s")
+expand_icon = true
+
+[node name="Label" type="Label" parent="Node2D-Days/Node2D-centralpanel/Button-checkall" unique_id=1906535223]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 10.0
+offset_right = 90.0
+offset_bottom = 50.0
+text = "ok all"
+label_settings = SubResource("LabelSettings_2ku1c")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VScrollBar" type="ScrollContainer" parent="Node2D-Days/Node2D-centralpanel" unique_id=1338954439]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = 76.0
+offset_right = 1056.0
+offset_bottom = 556.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Node2D-Days/Node2D-centralpanel/VScrollBar" unique_id=839398982]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="MissionResult-model" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer" unique_id=2051254972]
+custom_minimum_size = Vector2(225, 0)
+layout_mode = 2
+
+[node name="Sprite2D-missionbox" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model" unique_id=127583401]
+scale = Vector2(0.255, 0.93)
+texture = ExtResource("20_6or4k")
+centered = false
+flip_v = true
+
+[node name="Button-check" type="Button" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model" unique_id=106066561]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 16.0
+offset_right = 213.0
+offset_bottom = 56.0
+icon = ExtResource("38_knm5s")
+expand_icon = true
+script = ExtResource("40_ol36p")
+
+[node name="MissionContainer" type="VBoxContainer" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model" unique_id=1786608461]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 20.0
+offset_right = 214.0
+offset_bottom = 445.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="who" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=608070295]
+layout_mode = 2
+text = "Who:"
+
+[node name="CharName" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=179910050]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Jerome"
+label_settings = SubResource("LabelSettings_xjbmf")
+horizontal_alignment = 2
+
+[node name="CharStats" type="RichTextLabel" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1002696854]
+layout_mode = 2
+size_flags_vertical = 8
+theme = SubResource("Theme_rpk8g")
+text = "Speed 1    Charm 1    Geek 1"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1160065429]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+
+[node name="what" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1970002232]
+layout_mode = 2
+text = "What:"
+
+[node name="MissionName" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1121315247]
+layout_mode = 2
+text = "Pickpocket @ the market"
+label_settings = SubResource("LabelSettings_xjbmf")
+horizontal_alignment = 1
+
+[node name="MissionDetail" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=956233068]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "blablabla details"
+label_settings = SubResource("LabelSettings_epvjq")
+
+[node name="MissionParam" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=71898558]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="Time-img" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=1149716458]
+position = Vector2(3.9999998, 5.9999995)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("30_epvjq")
+centered = false
+
+[node name="Time" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=1914148157]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 6.0
+offset_right = 47.0
+offset_bottom = 26.0
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "10"
+label_settings = SubResource("LabelSettings_xjbmf")
+
+[node name="risk3" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=1008112485]
+position = Vector2(59, 4)
+scale = Vector2(0.11999999, 0.11999999)
+texture = ExtResource("31_f6sn8")
+centered = false
+
+[node name="risk1" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=465956368]
+position = Vector2(81, 4)
+scale = Vector2(0.11999999, 0.11999999)
+texture = ExtResource("31_f6sn8")
+centered = false
+flip_v = true
+
+[node name="risk2" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=1486144553]
+position = Vector2(103.999985, 5)
+scale = Vector2(0.11999999, 0.11999999)
+texture = ExtResource("31_f6sn8")
+centered = false
+
+[node name="reward1" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=515351258]
+position = Vector2(136, 8)
+scale = Vector2(0.19999999, 0.19999999)
+texture = ExtResource("3_dw328")
+centered = false
+
+[node name="reward2" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=705353582]
+position = Vector2(155, 8)
+scale = Vector2(0.19999999, 0.19999999)
+texture = ExtResource("3_dw328")
+centered = false
+
+[node name="reward3" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=116282778]
+position = Vector2(174, 9)
+scale = Vector2(0.19999999, 0.19999999)
+texture = ExtResource("3_dw328")
+centered = false
+
+[node name="Control2" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1272474064]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+
+[node name="res" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1228614243]
+layout_mode = 2
+text = "Results:"
+
+[node name="success-failure" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1538837222]
+layout_mode = 2
+text = "success/failure"
+label_settings = SubResource("LabelSettings_xjbmf")
+horizontal_alignment = 1
+
+[node name="Gain" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1122719462]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="gain" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Gain" unique_id=762463510]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 2.0
+offset_right = 91.0
+offset_bottom = 22.0
+text = "Gain: 3 "
+label_settings = SubResource("LabelSettings_xjbmf")
+
+[node name="reward1" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Gain" unique_id=1599295466]
+position = Vector2(10, 0)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_dw328")
+centered = false
+
+[node name="Danger" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=706320408]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="risk" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Danger" unique_id=794247396]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 2.0
+offset_right = 91.0
+offset_bottom = 22.0
+text = "Danger: 3"
+label_settings = SubResource("LabelSettings_xjbmf")
+
+[node name="risk1" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Danger" unique_id=1872684697]
+position = Vector2(10, 0)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("31_f6sn8")
+centered = false
+flip_h = true
+
+[node name="Control3" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1590273251]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+
+[node name="quoteby" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=2078991587]
+layout_mode = 2
+text = "Jerome says:"
+
+[node name="quote" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=980621149]
+custom_minimum_size = Vector2(200, 20)
+layout_mode = 2
+text = "\"I might have been seen, I'm not sure\""
+label_settings = SubResource("LabelSettings_knm5s")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[connection signal="buying" from="." to="Node2D-buyingroom" method="_on_buying"]
+[connection signal="more_money" from="House/Characters/Node2D-Mamie" to="." method="_change_money"]
+[connection signal="pressed" from="House/Characters/Node2D-Mamie/Button" to="House/Characters/Node2D-Mamie" method="_clicked_on_mamy"]
+[connection signal="pressed" from="House/Characters/Node2D-Mamie/MamyTalks/Button" to="House/Characters/Node2D-Mamie" method="_clicked_on_next"]
+[connection signal="bought_room" from="Node2D-buyingroom" to="." method="_bought_room"]
+[connection signal="pressed" from="Node2D-Characters/Node2D-counter/Button" to="Node2D-Characters" method="show_hide_char_list"]
+[connection signal="pressed" from="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Label/Button" to="Node2D-Characters" method="show_hide_char_list"]
+[connection signal="pressed" from="Node2D-Characters/Node2D-list/ScrollContainer/VBoxContainer/Button-recruit" to="Node2D-Characters" method="show_hide_recruitement"]
+[connection signal="pressed" from="Node2D-Characters/Node2D-recruitement/Button" to="Node2D-Characters" method="show_hide_recruitement"]
+[connection signal="recruit_choice" from="Node2D-Characters/Node2D-recruitement/choices/choix_1" to="Node2D-Characters" method="_has_recruited"]
+[connection signal="recruit_choice" from="Node2D-Characters/Node2D-recruitement/choices/choix_2" to="Node2D-Characters" method="_has_recruited"]
+[connection signal="recruit_choice" from="Node2D-Characters/Node2D-recruitement/choices/choix_3" to="Node2D-Characters" method="_has_recruited"]
+[connection signal="pressed" from="Node2D-Missions/Node2D-counter/Button" to="Node2D-Missions" method="show_hide_mission_list"]
+[connection signal="pressed" from="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Label/Button" to="Node2D-Missions" method="show_hide_mission_list"]
+[connection signal="pressed" from="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Button-startmission" to="Node2D-Missions" method="show_hide_mission_start"]
+[connection signal="pressed" from="Node2D-Missions/Node2D-centralpanel/Button-close" to="Node2D-Missions" method="show_hide_mission_start"]
+[connection signal="pressed" from="Node2D-Missions/Node2D-centralpanel/Button-startmission" to="Node2D-Missions" method="_start_mission"]

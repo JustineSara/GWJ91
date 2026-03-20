@@ -26,10 +26,14 @@ var selected_character
 
 var show_list = false
 signal show_mission_list(fromwho,doshow)
+var sidepanel_nodes = []
+
 var show_central = false
 signal show_mission_start(fromwho,doshow)
 
 signal char_and_mission(what, data)
+
+signal end_of_day_missions(finished_missions)
 
 # nodes that are missions
 @onready var sidepanel = $"Node2D-sidepanel"
@@ -108,6 +112,7 @@ func _receive_command(dowhat, data):
 			show_list = false
 			sidepanel.hide()
 		"side-show":
+			do_side_panel()
 			show_list = true
 			sidepanel.show()
 		"central-show":
@@ -119,12 +124,21 @@ func _receive_command(dowhat, data):
 			selected_mission = null
 			selected_character = null
 			centralpanel.hide()
+		"end_day":
+			next_day()
+		_:
+			print("!! Unkown command ", dowhat, " in missions !")
 
+func create_side_panel_node():
+	var i = sidepanel_nodes.size()
+	var new_n = sidepanel_model.duplicate()
+	new_n.name = "Mission-"+str(i)
+	sidepanel_container.add_child(new_n)
+	sidepanel_nodes.append(sidepanel_container.get_node("Mission-"+str(i)))
+	sidepanel_nodes[i].hide()
+	
+	
 func do_side_panel():
-	# delete previous blocks
-	for n in sidepanel_container.find_children("Mission-*"):
-		print("\t\t", n)
-		n.queue_free()
 	
 	# if no missions, text about it
 	if in_progress_missions.size() == 0:
@@ -133,15 +147,21 @@ func do_side_panel():
 		sidepanel_nomissions.hide()
 	
 	# for each missions : create and show node
-	for mid in in_progress_missions:
-		var m = in_progress_missions[mid]
-		var new_n = sidepanel_model.duplicate()
-		new_n.name = "Mission-"+str(mid)
-		new_n.get_node("VBoxContainer/Name").text = m["name"]
-		new_n.get_node("VBoxContainer/Stats").text = "time: {0} day{1} left\nby {2}".format([m["time_left"],"s" if m["time_left"]>1 else "",m["character"]["name"]])
-		sidepanel_container.add_child(new_n)
-		in_progress_missions[mid]["node-inlist"] = sidepanel_container.get_node("Mission-"+str(mid))
-		in_progress_missions[mid]["node-inlist"].show()
+	var m_id_s = in_progress_missions.keys()
+	var N_nodes = sidepanel_nodes.size()
+	var N_missions = m_id_s.size()
+	for i in range(max(N_missions, N_nodes)):
+		if i >= N_missions:
+			sidepanel_nodes[i].hide()
+			continue
+		if i >= N_nodes:
+			create_side_panel_node()
+		var m_id = m_id_s[i]
+		var m = in_progress_missions[m_id]
+		sidepanel_nodes[i].get_node("VBoxContainer/Name").text = m["name"]
+		sidepanel_nodes[i].get_node("VBoxContainer/Stats").text = "time: {0} day{1} left\nby {2}".format([m["time_left"],"s" if m["time_left"]>1 else "",m["character"]["name"]])
+		in_progress_missions[m_id]["node-inlist"] = sidepanel_nodes[i]
+		sidepanel_nodes[i].show()
 
 func update_counter():
 	var Nmission = in_progress_missions.size()
@@ -237,6 +257,7 @@ func next_day():
 	
 	# move finished missions from in_progress to in_cd
 	var finished_mission = []
+	var mid_to_be_erased = []
 	for mid in in_progress_missions:
 		if in_progress_missions[mid]["time_left"]==0:
 			finished_mission.append(in_progress_missions[mid].duplicate())
@@ -246,17 +267,23 @@ func next_day():
 			new_m_in_cd.erase("node-inlist")
 			new_m_in_cd["cd_left"] = new_m_in_cd["cd"]
 			in_cd_missions[mid] = new_m_in_cd
-			in_progress_missions.erase(mid)
+			mid_to_be_erased.append(mid)
+	for mid in mid_to_be_erased:
+		in_progress_missions.erase(mid)
+	print("finished mission size: ", str(finished_mission.size()))
 	
 	# move mission from cd to available if cd done
+	mid_to_be_erased = []
 	for mid in in_cd_missions:
 		if in_cd_missions[mid]["cd_left"]==0:
 			var new_m_in_a = in_cd_missions[mid].duplicate()
 			new_m_in_a.erase("cd_left")
 			available_missions[mid] = new_m_in_a
-			in_cd_missions.erase(mid)
+			mid_to_be_erased.append(mid)
+	for mid in mid_to_be_erased:
+		in_cd_missions.erase(mid)
 	
-	# TODO: deal with mission result : reward, risk increasing gauge and risk leading to defection
+	# mission result : reward, risk increasing gauge and risk leading to defection
 	# + telling character manager is character is back home or left
 	for fm in finished_mission:
 		var gain = 0
@@ -267,13 +294,59 @@ func next_day():
 			"pickpocket":
 				for i in range(fm["reward"]):
 					gain += randi_range(0,10) + fm["character"]["speed"]
-				add_risk = max(fm["risk"]*5 - fm["character"]["speed"] - fm["character"]["charm"], 0)
+				add_risk = max(fm["risk"]*2 - fm["character"]["speed"] - fm["character"]["charm"], 0)
 				success = gain>0
 			"robbery":
-				#["risk"], fm["reward"], fm["character"]["speed"]
-				pass
+				for i in range(fm["reward"]):
+					gain += (randi_range(5,10) + fm["character"]["speed"])*2
+				add_risk = max(fm["risk"]*5 - fm["character"]["speed"] - fm["character"]["geek"], 2)
+				success = gain>0
 			"blackmail":
-				pass
+				var r = randi_range(0, fm["reward"] + 3)
+				success = fm["character"]["charm"] + fm["character"]["geek"] > r
+				if success:
+					gain += randi_range(20,50) * fm["reward"]
+				add_risk = max(fm["risk"]*7 - fm["character"]["charm"], 1)
 			_:
 				print("!! UNKOWN type of mission : ", str(fm["type"]))
-		
+				
+		fm["gain"] = gain
+		fm["add_risk"] = add_risk
+		fm["success"] = success
+		fm["char_leaves"] = (add_risk>20 or !success) and randfn(0.0, 1.0)>0.5
+		fm["quote"] = get_quote(fm)
+	
+	print(finished_mission)
+	update_counter()
+	do_side_panel()
+	end_of_day_missions.emit(finished_mission)
+
+func get_quote(fm):
+	if fm["char_leaves"]:
+		return ["too dangerous, I'm out!",
+				"not my cup of tea, sorry bro",
+				"It was so so so so scarry, so scary you understand. Leaving town, right now!",
+				"It was fun while it lasted. Now I stop. You should do too you know. Bye"
+				].pick_random()
+	if !fm["success"]:
+		return ["sorry boss", "That's a fail, sowwy", "snif :/",
+				"but I worked so hard for this ... adn .. nothing",
+				"not this time, can't win them all I guess"].pick_random()
+	if fm["add_risk"] <=1 :
+		return ["I am proud of myself :)",
+				"There you go, another great success by ME ^^",
+				"and done!",
+				"Here"
+				].pick_random()
+	if fm["add_risk"] <= 10:
+		return ["I might have been seen.",
+				"check! was I followed?",
+				"I have a bad feeling about this...",
+				"Here you go! But, just so you know, I might have angered some people"
+				].pick_random()
+	else:
+		if fm["gain"]>100:
+			return "look at all that cash! it just might be worth the risk"
+		else:
+			return "hmm, damgerous business for little return here"
+	return "ahrumph"
