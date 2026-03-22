@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://bx38ih6s6p8x1" path="res://images/button_recruit.png" id="15_3t1rs"]
 [ext_resource type="Texture2D" uid="uid://dowt1mf4nb7da" path="res://images/dollar.png" id="15_ofnsh"]
 [ext_resource type="Texture2D" uid="uid://dw8gf3mqb1nsd" path="res://images/button_next.png" id="15_xjbmf"]
+[ext_resource type="Texture2D" uid="uid://xklbgftos4o" path="res://images/room_unavailable.png" id="19_qwhgi"]
 [ext_resource type="Texture2D" uid="uid://y5ndmf3evc0k" path="res://images/cadreblanc.png" id="20_6or4k"]
 [ext_resource type="Texture2D" uid="uid://g1w68w27uk05" path="res://images/button_blue.png" id="21_kn32w"]
 [ext_resource type="Texture2D" uid="uid://5aix5s2nv5b1" path="res://images/char_at_home.png" id="22_v0tuk"]
@@ -34,23 +35,31 @@
 [ext_resource type="Texture2D" uid="uid://d3u3ipyj7ela8" path="res://images/mission_pickpocket.png" id="29_epvjq"]
 [ext_resource type="Texture2D" uid="uid://bpfy1stxx7nf" path="res://images/clock.png" id="30_epvjq"]
 [ext_resource type="Script" uid="uid://d1er2l1pw5qvo" path="res://scripts/button_select_mission_.gd" id="30_odl2k"]
-[ext_resource type="Texture2D" uid="uid://1v6omsfxxq7k" path="res://images/risk.png" id="31_f6sn8"]
 [ext_resource type="SpriteFrames" uid="uid://b82c6kklvhimp" path="res://images/orange_borders.tres" id="32_f6sn8"]
+[ext_resource type="Texture2D" uid="uid://40qlvjk6cp0s" path="res://images/dollar_small.png" id="36_645xl"]
 [ext_resource type="Script" uid="uid://b3w2k82b8xlyf" path="res://scripts/button_select_character_.gd" id="36_wk2g6"]
 [ext_resource type="Script" uid="uid://c85pt4y6whry4" path="res://scripts/days.gd" id="37_2ku1c"]
 [ext_resource type="Texture2D" uid="uid://c21hc6on1gw12" path="res://images/button_nextday.png" id="37_knm5s"]
-[ext_resource type="Texture2D" uid="uid://col40rnht801i" path="res://images/button_check.png" id="38_knm5s"]
+[ext_resource type="Texture2D" uid="uid://bw3cnbuk5f71w" path="res://images/bar_danger_under.png" id="37_mcde4"]
+[ext_resource type="Texture2D" uid="uid://cd7ciflkulw8t" path="res://images/bar_danger_over.png" id="38_645xl"]
 [ext_resource type="Texture2D" uid="uid://cnj30m1evfi31" path="res://images/sun.png" id="38_twkth"]
 [ext_resource type="Script" uid="uid://c085800q46ihn" path="res://scripts/button_ok_mission_.gd" id="40_ol36p"]
 [ext_resource type="Texture2D" uid="uid://bellt3p54ndqf" path="res://images/startscreen.png" id="42_cn5sj"]
 [ext_resource type="Texture2D" uid="uid://bu5wtvf7d7tyj" path="res://images/button_cross_white.png" id="43_ofnsh"]
 [ext_resource type="Texture2D" uid="uid://dbf5w1uqwvj1g" path="res://images/endscreen_.png" id="45_trtri"]
 [ext_resource type="Texture2D" uid="uid://rmsqd1livygn" path="res://images/endscreen_victory.png" id="46_0cq7m"]
+[ext_resource type="Texture2D" uid="uid://c7m1jtj7gwlss" path="res://images/marker_diamond_empty.png" id="46_ekqdh"]
+[ext_resource type="Texture2D" uid="uid://6blcncm3kyvu" path="res://images/button_quit_small.png" id="46_o72tx"]
+[ext_resource type="LabelSettings" uid="uid://cpfhmlnta3207" path="res://label_settings/mission_success.tres" id="46_r5dvo"]
 [ext_resource type="Texture2D" uid="uid://dq6lrr3dsr15m" path="res://images/endscreen_defeat.png" id="47_kme76"]
+[ext_resource type="LabelSettings" uid="uid://ce3qiisuf33ih" path="res://label_settings/mission_failure.tres" id="47_t3p7n"]
+[ext_resource type="Texture2D" uid="uid://mipyj7lhw0ct" path="res://images/marker_diamond_red.png" id="47_xvcl3"]
 [ext_resource type="Texture2D" uid="uid://6gagi5autkmp" path="res://images/button_play.png" id="48_6t1dn"]
+[ext_resource type="Texture2D" uid="uid://c8yikhff77cl1" path="res://images/marker_diamond_green.png" id="48_c3xle"]
 [ext_resource type="Script" uid="uid://cihae65567il0" path="res://scripts/button_playagain_.gd" id="49_6t1dn"]
 [ext_resource type="Texture2D" uid="uid://c7m1efs1gmt51" path="res://images/button_quit.png" id="49_rixpe"]
 [ext_resource type="Script" uid="uid://dewq5xbftq2vj" path="res://scripts/button_quit_.gd" id="51_rixpe"]
+[ext_resource type="Texture2D" uid="uid://dk264tnl3e45d" path="res://images/button_playagain.png" id="51_s2sgc"]
 
 [sub_resource type="Theme" id="Theme_yndtl"]
 default_font_size = 25
@@ -82,11 +91,11 @@ font_size = 17
 [sub_resource type="LabelSettings" id="LabelSettings_aaiig"]
 font_size = 15
 
-[sub_resource type="LabelSettings" id="LabelSettings_epvjq"]
-font_size = 8
+[sub_resource type="LabelSettings" id="LabelSettings_kuaxy"]
+font_size = 17
 
-[sub_resource type="LabelSettings" id="LabelSettings_2ku1c"]
-font_color = Color(0.31223068, 0.8703781, 0.4231268, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_5scdk"]
+font_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_knm5s"]
 font_size = 12
@@ -266,12 +275,12 @@ frame_progress = 0.49183717
 script = ExtResource("2_diw26")
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D-Money" unique_id=1750318958]
+visible = false
 position = Vector2(997.00006, 41)
 scale = Vector2(0.4772728, 0.47727278)
 texture = ExtResource("3_dw328")
 
 [node name="Sprite2D2" type="Sprite2D" parent="Node2D-Money" unique_id=458386885]
-visible = false
 position = Vector2(981.875, 48.25)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("15_ofnsh")
@@ -332,13 +341,19 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("9_unme3")
 centered = false
 
+[node name="unavailable" type="Sprite2D" parent="Node2D-buyingroom/ScrollContainer/VBoxContainer/Button-buy-" unique_id=490897774]
+position = Vector2(46, 1.1920929e-07)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("19_qwhgi")
+centered = false
+
 [node name="Label-norooms" type="RichTextLabel" parent="Node2D-buyingroom/ScrollContainer/VBoxContainer" unique_id=1959286798]
-visible = false
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(100, 110)
 layout_mode = 2
 bbcode_enabled = true
 text = "
-[i]no rooms available at the moment[/i]"
+[i]you can't buy a new room  with your current finances[/i]
+"
 autowrap_mode = 2
 
 [node name="Node2D-Characters" type="Node2D" parent="." unique_id=1062943203]
@@ -705,7 +720,6 @@ text = "0 missions"
 metadata/_edit_use_anchors_ = true
 
 [node name="Node2D-sidepanel" type="Node2D" parent="Node2D-Missions" unique_id=2037998807]
-visible = false
 position = Vector2(889, 97)
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Node2D-Missions/Node2D-sidepanel" unique_id=726452042]
@@ -760,6 +774,7 @@ layout_direction = 2
 layout_mode = 2
 
 [node name="Container" type="Control" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Missions-model" unique_id=753963993]
+visible = false
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 
@@ -773,12 +788,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Name" type="Label" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Missions-model/VBoxContainer" unique_id=1461587606]
+custom_minimum_size = Vector2(222, 0)
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
-text = "Pickpocketing"
+text = "Pickpocketing names have gotten really long"
 label_settings = SubResource("LabelSettings_xjbmf")
-horizontal_alignment = 2
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Stats" type="RichTextLabel" parent="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Missions-model/VBoxContainer" unique_id=1740248525]
 layout_mode = 2
@@ -792,6 +809,7 @@ autowrap_mode = 0
 horizontal_alignment = 1
 
 [node name="Node2D-centralpanel" type="Node2D" parent="Node2D-Missions" unique_id=1480612170]
+visible = false
 position = Vector2(69, 88)
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel" unique_id=2090023450]
@@ -858,88 +876,58 @@ offset_bottom = 70.0
 script = ExtResource("30_odl2k")
 
 [node name="Portrait" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=408203548]
+visible = false
 position = Vector2(1, 10)
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("29_epvjq")
 centered = false
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=207953893]
+[node name="Name" type="Label" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=1812012581]
 layout_mode = 0
-offset_left = 62.0
-offset_top = 5.0
-offset_right = 242.0
-offset_bottom = 40.0
-mouse_filter = 2
-theme_override_constants/separation = 0
-alignment = 1
-
-[node name="Name" type="Label" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref/VBoxContainer" unique_id=1812012581]
-layout_mode = 2
+offset_top = 7.0
+offset_right = 250.0
+offset_bottom = 27.0
 size_flags_horizontal = 6
 size_flags_vertical = 0
 text = "Pickpocket @ the market"
 label_settings = SubResource("LabelSettings_xjbmf")
-horizontal_alignment = 2
-
-[node name="Detail" type="Label" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref/VBoxContainer" unique_id=1140253899]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 0
-text = "blablabla details"
-label_settings = SubResource("LabelSettings_epvjq")
+horizontal_alignment = 1
 
 [node name="Time-img" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=761276467]
-position = Vector2(60, 43)
+position = Vector2(9.000004, 40)
 scale = Vector2(0.12, 0.12)
 texture = ExtResource("30_epvjq")
 centered = false
 
 [node name="Time" type="Label" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=1381016699]
 layout_mode = 0
-offset_left = 83.0
-offset_top = 43.0
-offset_right = 103.0
-offset_bottom = 63.0
+offset_left = 32.0
+offset_top = 40.0
+offset_right = 52.0
+offset_bottom = 60.0
 size_flags_horizontal = 6
 size_flags_vertical = 0
 text = "10"
 label_settings = SubResource("LabelSettings_xjbmf")
 
-[node name="risk3" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=552858980]
-position = Vector2(106, 41)
-scale = Vector2(0.12, 0.12)
-texture = ExtResource("31_f6sn8")
-centered = false
-
-[node name="risk1" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=73112064]
-position = Vector2(128, 41)
-scale = Vector2(0.12, 0.12)
-texture = ExtResource("31_f6sn8")
-centered = false
-flip_v = true
-
-[node name="risk2" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=944836397]
-position = Vector2(151, 42)
-scale = Vector2(0.12, 0.12)
-texture = ExtResource("31_f6sn8")
+[node name="reward3" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=662366109]
+position = Vector2(215.00003, 49.26831)
+rotation = -0.15358898
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("36_645xl")
 centered = false
 
 [node name="reward1" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=508455705]
-position = Vector2(184, 46)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_dw328")
+position = Vector2(195, 39.26831)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("36_645xl")
 centered = false
 
 [node name="reward2" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=513399171]
-position = Vector2(203, 46)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_dw328")
-centered = false
-
-[node name="reward3" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=662366109]
-position = Vector2(222, 47)
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("3_dw328")
+position = Vector2(171, 36.26831)
+rotation = -0.15358898
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("36_645xl")
 centered = false
 
 [node name="selected" type="AnimatedSprite2D" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=919413117]
@@ -950,6 +938,22 @@ sprite_frames = ExtResource("32_f6sn8")
 autoplay = "default"
 frame_progress = 0.8905895
 centered = false
+
+[node name="Risk" type="TextureProgressBar" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref" unique_id=1005934517]
+layout_mode = 0
+offset_left = 59.0
+offset_top = 44.0
+offset_right = 748.0
+offset_bottom = 135.0
+scale = Vector2(0.15, 0.15)
+mouse_filter = 2
+step = 5.0
+value = 70.0
+texture_under = ExtResource("37_mcde4")
+texture_over = ExtResource("38_645xl")
+texture_progress = ExtResource("37_mcde4")
+tint_under = Color(0, 0.69143635, 3.85046e-07, 1)
+tint_progress = Color(0.7806942, 4.548356e-06, 4.813075e-07, 1)
 
 [node name="Sprite2D-characterbox" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel" unique_id=19355608]
 position = Vector2(570, 270)
@@ -1116,23 +1120,12 @@ label_settings = SubResource("LabelSettings_4rcfs")
 horizontal_alignment = 1
 
 [node name="Button-checkall" type="Button" parent="Node2D-Days/Node2D-centralpanel" unique_id=882775489]
-offset_left = 955.0
-offset_top = 16.0
-offset_right = 1055.0
-offset_bottom = 66.0
-icon = ExtResource("38_knm5s")
+offset_left = 1013.0
+offset_top = 18.0
+offset_right = 1073.0
+offset_bottom = 68.0
+icon = ExtResource("43_ofnsh")
 expand_icon = true
-
-[node name="Label" type="Label" parent="Node2D-Days/Node2D-centralpanel/Button-checkall" unique_id=1906535223]
-layout_mode = 0
-offset_left = 40.0
-offset_top = 10.0
-offset_right = 90.0
-offset_bottom = 50.0
-text = "ok all"
-label_settings = SubResource("LabelSettings_2ku1c")
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="VScrollBar" type="ScrollContainer" parent="Node2D-Days/Node2D-centralpanel" unique_id=1338954439]
 anchors_preset = 15
@@ -1166,12 +1159,12 @@ flip_v = true
 
 [node name="Button-check" type="Button" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model" unique_id=106066561]
 layout_mode = 0
-offset_left = 173.0
-offset_top = 16.0
-offset_right = 213.0
-offset_bottom = 56.0
+offset_left = 177.0
+offset_top = 13.0
+offset_right = 217.0
+offset_bottom = 53.0
 mouse_behavior_recursive = 2
-icon = ExtResource("38_knm5s")
+icon = ExtResource("43_ofnsh")
 expand_icon = true
 script = ExtResource("40_ol36p")
 
@@ -1185,6 +1178,11 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
 mouse_behavior_recursive = 1
+
+[node name="Control4" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=762676919]
+visible = false
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
 
 [node name="who" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=608070295]
 layout_mode = 2
@@ -1209,7 +1207,7 @@ autowrap_mode = 0
 horizontal_alignment = 1
 
 [node name="Control" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1160065429]
-custom_minimum_size = Vector2(0, 15)
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="what" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1970002232]
@@ -1217,17 +1215,12 @@ layout_mode = 2
 text = "What:"
 
 [node name="MissionName" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1121315247]
+custom_minimum_size = Vector2(200, 20)
 layout_mode = 2
 text = "Pickpocket @ the market"
 label_settings = SubResource("LabelSettings_xjbmf")
 horizontal_alignment = 1
-
-[node name="MissionDetail" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=956233068]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 0
-text = "blablabla details"
-label_settings = SubResource("LabelSettings_epvjq")
+autowrap_mode = 3
 
 [node name="MissionParam" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=71898558]
 custom_minimum_size = Vector2(0, 30)
@@ -1247,58 +1240,106 @@ offset_right = 47.0
 offset_bottom = 26.0
 size_flags_horizontal = 6
 size_flags_vertical = 0
-text = "10"
+text = "9"
 label_settings = SubResource("LabelSettings_xjbmf")
 
-[node name="risk3" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=1008112485]
-position = Vector2(59, 4)
-scale = Vector2(0.11999999, 0.11999999)
-texture = ExtResource("31_f6sn8")
-centered = false
-
-[node name="risk1" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=465956368]
-position = Vector2(81, 4)
-scale = Vector2(0.11999999, 0.11999999)
-texture = ExtResource("31_f6sn8")
-centered = false
-flip_v = true
-
-[node name="risk2" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=1486144553]
-position = Vector2(103.999985, 5)
-scale = Vector2(0.11999999, 0.11999999)
-texture = ExtResource("31_f6sn8")
+[node name="reward2" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=705353582]
+position = Vector2(169, -4)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("36_645xl")
 centered = false
 
 [node name="reward1" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=515351258]
-position = Vector2(136, 8)
-scale = Vector2(0.19999999, 0.19999999)
-texture = ExtResource("3_dw328")
-centered = false
-
-[node name="reward2" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=705353582]
-position = Vector2(155, 8)
-scale = Vector2(0.19999999, 0.19999999)
-texture = ExtResource("3_dw328")
+position = Vector2(168, 10)
+rotation = -0.1605703
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("36_645xl")
 centered = false
 
 [node name="reward3" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=116282778]
-position = Vector2(174, 9)
-scale = Vector2(0.19999999, 0.19999999)
-texture = ExtResource("3_dw328")
+position = Vector2(171, 17)
+rotation = 0.1605703
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("36_645xl")
 centered = false
 
+[node name="Risk" type="TextureProgressBar" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/MissionParam" unique_id=1462412894]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 11.0
+offset_right = 743.0
+offset_bottom = 102.0
+scale = Vector2(0.15, 0.15)
+mouse_filter = 2
+step = 5.0
+value = 70.0
+texture_under = ExtResource("37_mcde4")
+texture_over = ExtResource("38_645xl")
+texture_progress = ExtResource("37_mcde4")
+tint_under = Color(0, 0.69143635, 3.85046e-07, 1)
+tint_progress = Color(0.7806942, 4.548356e-06, 4.813075e-07, 1)
+
 [node name="Control2" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1272474064]
-custom_minimum_size = Vector2(0, 15)
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="res" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1228614243]
 layout_mode = 2
 text = "Results:"
 
-[node name="success-failure" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1538837222]
+[node name="RiskBar" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=176758643]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
-text = "success/failure"
-label_settings = SubResource("LabelSettings_xjbmf")
+
+[node name="Risk" type="TextureProgressBar" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/RiskBar" unique_id=994781621]
+layout_mode = 0
+offset_right = 689.0
+offset_bottom = 84.0
+scale = Vector2(0.29, 0.25)
+mouse_filter = 2
+value = 70.0
+texture_under = ExtResource("37_mcde4")
+texture_over = ExtResource("38_645xl")
+texture_progress = ExtResource("37_mcde4")
+tint_under = Color(0, 0.69143635, 3.85046e-07, 1)
+tint_progress = Color(0.7806942, 4.548356e-06, 4.813075e-07, 1)
+
+[node name="raw" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/RiskBar" unique_id=939372115]
+position = Vector2(50, 10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("46_ekqdh")
+
+[node name="fail" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/RiskBar" unique_id=1362706965]
+position = Vector2(60, 10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("47_xvcl3")
+
+[node name="success" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/RiskBar" unique_id=65926124]
+visible = false
+position = Vector2(150, 10)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("48_c3xle")
+
+[node name="arrow" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/RiskBar" unique_id=1301018340]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 14.0
+offset_right = 256.0
+offset_bottom = 56.0
+text = "=>"
+label_settings = SubResource("LabelSettings_kuaxy")
+
+[node name="success" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1538837222]
+visible = false
+layout_mode = 2
+text = "success \\o/"
+label_settings = ExtResource("46_r5dvo")
+horizontal_alignment = 1
+
+[node name="failure" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=810077020]
+layout_mode = 2
+text = "failure :'("
+label_settings = ExtResource("47_t3p7n")
 horizontal_alignment = 1
 
 [node name="Gain" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1122719462]
@@ -1306,42 +1347,42 @@ custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 
 [node name="gain" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Gain" unique_id=762463510]
+visible = false
 layout_mode = 0
-offset_left = 40.0
-offset_top = 2.0
-offset_right = 91.0
-offset_bottom = 22.0
-text = "Gain: 3 "
-label_settings = SubResource("LabelSettings_xjbmf")
+offset_left = 39.0
+offset_top = -1.0
+offset_right = 90.0
+offset_bottom = 27.0
+text = "52"
+label_settings = ExtResource("46_r5dvo")
+horizontal_alignment = 2
 
-[node name="reward1" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Gain" unique_id=1599295466]
-position = Vector2(10, 0)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("3_dw328")
-centered = false
-
-[node name="Danger" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=706320408]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-
-[node name="risk" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Danger" unique_id=794247396]
+[node name="leaves" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Gain" unique_id=436400480]
+visible = false
 layout_mode = 0
-offset_left = 40.0
-offset_top = 2.0
-offset_right = 91.0
-offset_bottom = 22.0
-text = "Danger: 3"
-label_settings = SubResource("LabelSettings_xjbmf")
+offset_right = 200.0
+offset_bottom = 28.0
+text = "Jerome leaves"
+label_settings = ExtResource("47_t3p7n")
+horizontal_alignment = 1
 
-[node name="risk1" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Danger" unique_id=1872684697]
-position = Vector2(10, 0)
-scale = Vector2(0.15, 0.15)
-texture = ExtResource("31_f6sn8")
+[node name="stays" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Gain" unique_id=815083565]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 28.0
+text = "Jerome stays"
+label_settings = SubResource("LabelSettings_5scdk")
+horizontal_alignment = 1
+
+[node name="reward" type="Sprite2D" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer/Gain" unique_id=1599295466]
+visible = false
+position = Vector2(98, -0.9999995)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("36_645xl")
 centered = false
-flip_h = true
 
 [node name="Control3" type="Control" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=1590273251]
-custom_minimum_size = Vector2(0, 15)
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="quoteby" type="Label" parent="Node2D-Days/Node2D-centralpanel/VScrollBar/HBoxContainer/MissionResult-model/MissionContainer" unique_id=2078991587]
@@ -1357,7 +1398,6 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="Node2D-StartScreen" type="Node2D" parent="." unique_id=1895413995]
-visible = false
 
 [node name="BlackBackground" type="Sprite2D" parent="Node2D-StartScreen" unique_id=22043765]
 scale = Vector2(1.44, 1.44)
@@ -1370,13 +1410,21 @@ scale = Vector2(0.7, 0.7)
 texture = ExtResource("42_cn5sj")
 
 [node name="Button" type="Button" parent="Node2D-StartScreen" unique_id=1374740413]
-offset_left = 905.0
-offset_top = 52.0
-offset_right = 985.0
-offset_bottom = 132.0
-icon = ExtResource("43_ofnsh")
-expand_icon = true
+offset_left = 417.0
+offset_top = 484.0
+offset_right = 712.0
+offset_bottom = 565.0
+icon = ExtResource("48_6t1dn")
 metadata/_edit_use_anchors_ = true
+
+[node name="Quit" type="Button" parent="Node2D-StartScreen" unique_id=85452596]
+offset_left = 838.0
+offset_top = 492.0
+offset_right = 948.0
+offset_bottom = 552.0
+icon = ExtResource("46_o72tx")
+expand_icon = true
+script = ExtResource("51_rixpe")
 
 [node name="Node2D-EndScreen" type="Node2D" parent="." unique_id=2133421752]
 
@@ -1387,7 +1435,7 @@ centered = false
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D-EndScreen" unique_id=1652155331]
 position = Vector2(573, 325)
-scale = Vector2(1.1, 1.1)
+scale = Vector2(0.8, 0.8)
 texture = ExtResource("45_trtri")
 
 [node name="Victory" type="Node2D" parent="Node2D-EndScreen" unique_id=795690568]
@@ -1433,14 +1481,15 @@ offset_right = 379.0
 offset_bottom = 583.0
 text = "Thieves Guild Starter Kit itch page"
 underline = 1
-uri = "https://lyunee.itch.io/"
+uri = "https://lyunee.itch.io/thieves-guild-start-kit"
 
 [node name="Play" type="Button" parent="Node2D-EndScreen" unique_id=2108535898]
 offset_left = 715.0
 offset_top = 423.0
 offset_right = 1010.0
 offset_bottom = 504.0
-icon = ExtResource("48_6t1dn")
+icon = ExtResource("51_s2sgc")
+expand_icon = true
 script = ExtResource("49_6t1dn")
 
 [node name="Quit" type="Button" parent="Node2D-EndScreen" unique_id=386354669]

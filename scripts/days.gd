@@ -79,39 +79,57 @@ func update_visual():
 			create_mission_node()
 		
 		var cm = completed_missions[icm]
+		var cnode = cm_visual_nodes[icm].get_node("MissionContainer")
 		
-		cm_visual_nodes[icm].get_node("MissionContainer/CharName").text = cm["character"]["name"]
-		cm_visual_nodes[icm].get_node("MissionContainer/CharStats").text = "Speed {speed}\nCharm {charm}\nGeek {geek}".format(cm["character"])
-		cm_visual_nodes[icm].get_node("MissionContainer/MissionName").text = cm["name"]
-		if "details" in cm:
-			cm_visual_nodes[icm].get_node("MissionContainer/MissionDetail").text = cm["details"]
-			cm_visual_nodes[icm].get_node("MissionContainer/MissionDetail").show()
-		else:
-			cm_visual_nodes[icm].get_node("MissionContainer/MissionDetail").hide()
-		cm_visual_nodes[icm].get_node("MissionContainer/MissionParam/Time").text = str(cm["time"])
+		# who
+		cnode.get_node("CharName").text = cm["character"]["name"]
+		cnode.get_node("CharStats").text = "Speed {speed}\nCharm {charm}\nGeek {geek}".format(cm["character"])
+		
+		# what
+		cnode.get_node("MissionName").text = cm["name"]
+		cnode.get_node("MissionParam/Time").text = str(cm["time"])
 		for i in range(3):
-			if i < cm["risk"]:
-				cm_visual_nodes[icm].get_node("MissionContainer/MissionParam/risk"+str(i+1)).show()
-			else:
-				cm_visual_nodes[icm].get_node("MissionContainer/MissionParam/risk"+str(i+1)).hide()
 			if i < cm["reward"]:
-				cm_visual_nodes[icm].get_node("MissionContainer/MissionParam/reward"+str(i+1)).show()
+				cnode.get_node("MissionParam/reward"+str(i+1)).show()
 			else:
-				cm_visual_nodes[icm].get_node("MissionContainer/MissionParam/reward"+str(i+1)).hide()
-		if cm["success"]:
-			cm_visual_nodes[icm].get_node("MissionContainer/success-failure").text = "success :)"
+				cnode.get_node("MissionParam/reward"+str(i+1)).hide()
+		cnode.get_node("MissionParam/Risk").value=(1-cm["type_success"])*100
+		
+		# result
+		cnode.get_node("RiskBar/Risk").value=(1-cm["type_success"])*100
+		cnode.get_node("RiskBar/raw").position.x = cm["raw_success"]*200
+		var char_impact = cm["character"][cm["stat_success"]]*10
+		cnode.get_node("RiskBar/fail").position.x = min(cm["raw_success"]*200+char_impact,200)
+		cnode.get_node("RiskBar/success").position.x = min(cm["raw_success"]*200+char_impact,200)
+		if cm["character"][cm["stat_success"]] <= 1:
+			cnode.get_node("RiskBar/arrow").hide()
 		else:
-			cm_visual_nodes[icm].get_node("MissionContainer/success-failure").text = "failure :("
-		cm_visual_nodes[icm].get_node("MissionContainer/Gain/gain").text = str(cm["gain"])
-		cm_visual_nodes[icm].get_node("MissionContainer/Danger/risk").text = str(cm["add_risk"])
-		cm_visual_nodes[icm].get_node("MissionContainer/quoteby").text = cm["character"]["name"] + " says:"
-		cm_visual_nodes[icm].get_node("MissionContainer/quote").text = cm["quote"]
+			var arrow_text = ">"
+			for i in range(cm["character"][cm["stat_success"]]-1):
+				arrow_text = "="+arrow_text
+			cnode.get_node("RiskBar/arrow").text = arrow_text
+			cnode.get_node("RiskBar/arrow").position.x = min(cm["raw_success"]*200,200)
+			cnode.get_node("RiskBar/arrow").show()
+		cnode.get_node("Gain/gain").text = str(cm["gain"])
+		cnode.get_node("Gain/leaves").text = cm["character"]["name"] + " leaves"
+		cnode.get_node("Gain/stays").text = cm["character"]["name"] + " stays"
+		cnode.get_node("success").set_visible(cm["success"])
+		cnode.get_node("RiskBar/success").visible = cm["success"]
+		cnode.get_node("Gain/gain").visible = cm["success"]
+		cnode.get_node("Gain/reward").visible = cm["success"]
+		cnode.get_node("failure").visible = !cm["success"]
+		cnode.get_node("RiskBar/fail").visible = !cm["success"]
+		cnode.get_node("Gain/leaves").visible = !cm["success"] and cm["char_leaves"]
+		cnode.get_node("Gain/stays").visible = !cm["success"] and !cm["char_leaves"]
+		
+		# fluff
+		cnode.get_node("quoteby").text = cm["character"]["name"] + " says:"
+		cnode.get_node("quote").text = cm["quote"]
 		cm_visual_nodes[icm].show()
 		
 
 func ok_mission_send_info(m):
 	_change_info.emit("money", m["gain"])
-	_change_info.emit("danger", m["add_risk"])
 	if m["char_leaves"]:
 		print("character ", m["character"]["name"], " leaves :'(")
 		_to_char_manager.emit("char_delete", m["character"]["name"])

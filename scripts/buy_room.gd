@@ -3,17 +3,26 @@ extends Node2D
 signal bought_room(room_type, cost)
 
 var dict_room_images = {
-	#"empty": preload("res://images/room_empty.png"),
-	"grandma": preload("res://images/room_grandma.png"),
-	"kitchen": preload("res://images/room_kitchen.png"),
-	"dormitory": preload("res://images/room_dormitory.png"),
-	"training-dexterity": preload("res://images/room_trainning-dexterity.png")
+	"grandma": preload("res://images/R_grandma.png"),
+	"kitchen": preload("res://images/R_kitchen.png"),
+	"dormitory": preload("res://images/R_dormitory.png"),
+	"train-speed-1": preload("res://images/R_speed1.png"),
+	"train-charm-1": preload("res://images/R_charm1.png"),
+	"train-geek-1": preload("res://images/R_geek1.png"),
+	"observatory":preload("res://images/R_observatory.png"),
+	"train-speed-2": preload("res://images/R_speed2.png"),
+	"train-charm-2": preload("res://images/R_charm2.png"),
+	"train-geek-2": preload("res://images/R_geek2.png"),
 	}
 var dict_room_cost = {
-	#"empty": 2,
-	"dormitory": 5,
-	"training-dexterity": 20,
-	"kitchen": 20,
+	"dormitory": 20,
+	"train-speed-1": 25,
+	"train-charm-1": 25,
+	"train-geek-1": 25,
+	"observatory":50,
+	"train-speed-2": 70,
+	"train-charm-2": 70,
+	"train-geek-2": 70,
 }
 
 
@@ -36,21 +45,22 @@ func _ready():
 		dict_room_node[room_type] = container.get_node(room_type)
 	for r in dict_room_node:
 		dict_room_node[r]._pressed_withname.connect(_pressed)
+		dict_room_node[r].show()
+		
 
 func _on_buying(dowhat, new_available_rooms):
 	if dowhat == "hide":
 		scroll_container.hide()
 	elif dowhat == "show":
 		for r in dict_room_node:
-			dict_room_node[r].hide()
-		scroll_container.show()
+			dict_room_node[r].is_available(r in new_available_rooms)
 		if new_available_rooms.size() == 0:
-			print("no rooms to buy")
+			print("no rooms available to buy")
 			label_norooms.show()
 		else:
 			label_norooms.hide()
-			for r in new_available_rooms:
-				dict_room_node[r].show()
+		scroll_container.show()
+
 	else:
 		print("!! do not know the command ", str(dowhat), "sent to _on_bying (buy_room)!")
 

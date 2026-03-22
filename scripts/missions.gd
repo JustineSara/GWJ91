@@ -1,23 +1,22 @@
 extends Node2D
 
-var mission_data = {
-	"00":{"name":"Pickpocket @ market", "time":1, "risk":1, "reward":1, "cd":0, "type":"pickpocket"},
-	"01":{"name":"Pickpocket @ theatre", "time":1, "risk":1, "reward":2, "cd":0, "type":"pickpocket"},
-	"02":{"name":"Pickpocket @ metro", "time":1, "risk":1, "reward":2, "cd":0, "type":"pickpocket"},
-	"03":{"name":"Pickpocket @ mall", "time":1, "risk":2, "reward":2, "cd":0, "type":"pickpocket"},
-	"04":{"name":"Rob the bakery", "time":1, "risk":2, "reward":2, "cd":8, "type":"robbery"},
-	"05":{"name":"Rob the laundromat", "time":1, "risk":3, "reward":2, "cd":8, "type":"robbery"},
-	"06":{"name":"Rob the grocery store", "time":1, "risk":2, "reward":2, "cd":8, "type":"robbery"},
-	"07":{"name":"Rob the brothel", "time":3, "risk":3, "reward":3, "cd":8, "type":"robbery"},
-	"08":{"name":"Rob the jeweller", "time":4, "risk":3, "reward":3, "cd":8, "type":"robbery"},
-	"09":{"name":"Blackmail Milon", "details": "the baker's apprentice","time":1, "risk":1, "reward":1, "cd":3, "type":"blackmail"},
-	"10":{"name":"Blackmail Ralista", "details":"a lady of the night", "time":3, "risk":1, "reward":2, "cd":3, "type":"blackmail"},
-	"11":{"name":"Blackmail Maja", "details":"sister of mafia boss", "time":4, "risk":1, "reward":3, "cd":3, "type":"blackmail"},
-	}
-var to_be_discovered_missions = {}
-var available_missions = {}
-var in_progress_missions = {}
-var in_cd_missions = {} 
+# new useful data
+var missiontype_data = {
+	"Pickpocket" : {"type_success": 0.7, "type_reward": 3, "time":1,
+					"stat_reward":"speed", "stat_success": "charm",
+					"completion":["@ the mall","@ the market","in the metro","@ the theatre","@ the circus","@ the park"]},
+	"Rob" : {"type_success": 0.5, "type_reward": 5, "time":2,
+					"stat_reward":"geek", "stat_success": "speed",
+					"completion":["the laundromat", "the grocery story", "the brothel", "the jeweller", "the bakery", "the supermarket"]},
+	"Blackmail" : {"type_success": 0.4, "type_reward": 10, "time":3,
+					"stat_reward":"charm", "stat_success": "geek",
+					"completion":["your neigbhour", "a lady of the night", "the sister of the mafia boss", "the baker's apprentice"]},
+}
+var all_missions_names
+var new_missions_per_day = 2
+
+var available_missions = []
+var in_progress_missions = []
 
 var available_characters = {}
 
@@ -30,6 +29,7 @@ var sidepanel_nodes = []
 
 var show_central = false
 signal show_mission_start(fromwho,doshow)
+var centralpanel_mission_nodes = []
 
 signal char_and_mission(what, data)
 
@@ -42,7 +42,7 @@ signal end_of_day_missions(finished_missions)
 @onready var sidepanel_nomissions = $"Node2D-sidepanel/ScrollContainer/VBoxContainer/Label-nomissions"
 @onready var counter_label = $"Node2D-counter/Label"
 @onready var centralpanel = $"Node2D-centralpanel"
-@onready var mission_ref = $"Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref"
+@onready var centralpanel_mission_model = $"Node2D-centralpanel/VScrollBar/MissionContainer/mission-ref"
 @onready var centralpanel_mission_container = $"Node2D-centralpanel/VScrollBar/MissionContainer"
 @onready var centralpanel_character_container = $"Node2D-centralpanel/VScrollBar2/CharacterContainer"
 @onready var char_model = $"Node2D-centralpanel/VScrollBar2/CharacterContainer/char-ref"
@@ -56,13 +56,12 @@ func _ready():
 	sidepanel_model.hide()
 	do_side_panel()
 	
-	_ready_missions()
-	for mid in mission_data:
-		if mission_data[mid]["type"] == "pickpocket":
-			available_missions[mid] = mission_data[mid].duplicate()
-		else :
-			to_be_discovered_missions[mid] = mission_data[mid].duplicate()
-	discover_x_missions(2)
+	all_missions_names = []
+	for t in missiontype_data.keys():
+		for c in missiontype_data[t]["completion"]:
+			all_missions_names.append(t+" "+c)
+	
+	discover_x_missions(3)
 	centralpanel_update_available_missions()
 	
 	update_counter()
@@ -70,33 +69,7 @@ func _ready():
 	characters.share_character_data.connect(_update_char_data)
 	char_and_mission.connect(characters._receive_command)
 	char_model.hide()
-
-func _ready_missions():
-	mission_ref.hide()
-	for mid in mission_data:
-		var d = mission_data[mid]
-		var nnode = mission_ref.duplicate()
-		nnode.name = "mission-"+mid
-		nnode.get_node("VBoxContainer/Name").text = d["name"]
-		if "details" in d:
-			nnode.get_node("VBoxContainer/Detail").text = d["details"]
-			nnode.get_node("VBoxContainer/Detail").show()
-		else:
-			nnode.get_node("VBoxContainer/Detail").hide()
-		nnode.get_node("Time").text = str(d["time"])
-		for i in range(3):
-			if i < d["risk"]:
-				nnode.get_node("risk"+str(i+1)).show()
-			else:
-				nnode.get_node("risk"+str(i+1)).hide()
-			if i < d["reward"]:
-				nnode.get_node("reward"+str(i+1)).show()
-			else:
-				nnode.get_node("reward"+str(i+1)).hide()
-		centralpanel_mission_container.add_child(nnode)
-		d["central_panel_node"] = centralpanel_mission_container.get_node("mission-"+mid)
-		d["central_panel_node"].get_node("Button")._select_mission.connect(_select_mission)
-
+	centralpanel_mission_model.hide()
 
 func show_hide_mission_list():
 	show_list = not show_list
@@ -127,6 +100,8 @@ func _receive_command(dowhat, data):
 			centralpanel.hide()
 		"end_day":
 			next_day()
+		"update_missions_per_day":
+			new_missions_per_day += data
 		_:
 			print("!! Unkown command ", dowhat, " in missions !")
 
@@ -148,36 +123,63 @@ func do_side_panel():
 		sidepanel_nomissions.hide()
 	
 	# for each missions : create and show node
-	var m_id_s = in_progress_missions.keys()
 	var N_nodes = sidepanel_nodes.size()
-	var N_missions = m_id_s.size()
+	var N_missions = in_progress_missions.size()
 	for i in range(max(N_missions, N_nodes)):
 		if i >= N_missions:
 			sidepanel_nodes[i].hide()
 			continue
 		if i >= N_nodes:
 			create_side_panel_node()
-		var m_id = m_id_s[i]
-		var m = in_progress_missions[m_id]
+		var m = in_progress_missions[i]
 		sidepanel_nodes[i].get_node("VBoxContainer/Name").text = m["name"]
 		sidepanel_nodes[i].get_node("VBoxContainer/Stats").text = "time: {0} day{1} left\nby {2}".format([m["time_left"],"s" if m["time_left"]>1 else "",m["character"]["name"]])
-		in_progress_missions[m_id]["node-inlist"] = sidepanel_nodes[i]
+		in_progress_missions[i]["node-inlist"] = sidepanel_nodes[i]
 		sidepanel_nodes[i].show()
 
 func update_counter():
 	var Nmission = in_progress_missions.size()
 	counter_label.text= "{0} mission{1} /{2}".format([Nmission, "s" if Nmission>1 else "", available_missions.size()+Nmission])
 
+func create_centralpanel_mission_node():
+	var i = centralpanel_mission_nodes.size()
+	var new_n = centralpanel_mission_model.duplicate()
+	new_n.name = "Mission-"+str(i)
+	centralpanel_mission_container.add_child(new_n)
+	centralpanel_mission_nodes.append(centralpanel_mission_container.get_node("Mission-"+str(i)))
+	centralpanel_mission_nodes[i].get_node("Button")._select_mission.connect(_select_mission)
+
 func centralpanel_update_available_missions():
-	for mid in mission_data:
-		if mid in available_missions:
-			mission_data[mid]["central_panel_node"].show()
-			if mid == selected_mission:
-				mission_data[mid]["central_panel_node"].get_node("selected").show()
+	
+	print(available_missions)
+	print(centralpanel_mission_nodes)
+	
+	var N_available_misisons = available_missions.size()
+	var N_nodes = centralpanel_mission_nodes.size()
+	for i in range(max(N_available_misisons,N_nodes)):
+		if i >= N_available_misisons:
+			centralpanel_mission_nodes[i].hide()
+			continue
+		if i >= N_nodes:
+			create_centralpanel_mission_node()
+		
+		var mnode = centralpanel_mission_nodes[i]
+		var d = available_missions[i]
+		mnode.get_node("Name").text = d["name"]
+		mnode.get_node("Time").text = str(d["time"])
+		mnode.get_node("Risk").value = (1-d["type_success"])*100
+		for ii in range(3):
+			if ii < d["reward"]:
+				mnode.get_node("reward"+str(ii+1)).show()
 			else:
-				mission_data[mid]["central_panel_node"].get_node("selected").hide()
+				mnode.get_node("reward"+str(ii+1)).hide()
+		if i == selected_mission:
+			mnode.get_node("selected").show()
 		else:
-			mission_data[mid]["central_panel_node"].hide()
+			mnode.get_node("selected").hide()
+		mnode.show()
+		
+
 
 func _update_char_data(char_data):
 	available_characters = {}
@@ -203,6 +205,7 @@ func centralpanel_update_available_characters():
 		var cnode = centralpanel_character_container.get_node_or_null(c)
 		if cnode==null:
 			cnode = centralpanel_character_create_node(available_characters[c])
+		cnode.get_node("Friend-model/VBoxContainer/Stats").text = "Speed {speed}    Charm {charm}    Geek {geek}".format(available_characters[c])
 		cnode.show()
 		if c == selected_character:
 			cnode.get_node("selected").show()
@@ -229,92 +232,92 @@ func _start_mission():
 		var m = available_missions[selected_mission].duplicate()
 		m["time_left"] = m["time"]
 		m["character"] = available_characters[selected_character].duplicate()
-		in_progress_missions[selected_mission] = m
-		available_missions.erase(selected_mission)
+		in_progress_missions.append(m)
+		available_missions.pop_at(selected_mission)
+		selected_mission = null
 		centralpanel_update_available_missions()
 		update_counter()
 		do_side_panel()
-		char_and_mission.emit("char_onmission", selected_character)
+		char_and_mission.emit("char_onmission", [selected_character,m["name"]])
 		selected_character = null
-		selected_mission = null
-		
 
+		
 func discover_x_missions(x):
-	if x > to_be_discovered_missions.size():
-		x = to_be_discovered_missions.size()
+	var new_missions = generate_x_missions(x)
+	available_missions.append_array(new_missions)
+
+func generate_x_missions(x):
+	var used_name = []
+	for am in available_missions:
+		used_name.append(am["name"])
+	for am in in_progress_missions:
+		used_name.append(am["name"])
+	
+	var available_name = []
+	for n in all_missions_names:
+		if n not in used_name:
+			available_name.append(n)
+	
+	if available_name.size() == 0:
+		return []
+	if available_name.size() < x:
+		return generate_x_missions(available_name.size())
+	
+	var new_missions = []
+	
 	for i in range(x):
-		var mid = to_be_discovered_missions.keys()[randi() % to_be_discovered_missions.size()]
-		available_missions[mid] = to_be_discovered_missions[mid].duplicate()
-		to_be_discovered_missions.erase(mid)
+		var new_mission = {}
+		
+		# select name and deduce type
+		var i_name = randi() % available_name.size()
+		new_mission["name"] = available_name.pop_at(i_name)
+		var type = new_mission["name"].split(" ")[0]
+		new_mission["type"] = type
+		
+		# add data:
+		for k in ["type_success", "type_reward", "time", "stat_reward", "stat_success"]:
+			new_mission[k] = missiontype_data[type][k]
+		
+		# add random data
+		new_mission["reward"] = randi() % 3 +1
+		
+		new_missions.append(new_mission)
+		
+	return new_missions
 
 func next_day():
-	discover_x_missions(1)
 	
-	# update cooldowns
-	for mid in in_progress_missions:
-		in_progress_missions[mid]["time_left"] += -1
-	for mid in in_cd_missions:
-		in_cd_missions[mid]["cd_left"] += -1
+	discover_x_missions(new_missions_per_day)
 	
-	# move finished missions from in_progress to in_cd
+	# update time_left in missions in progress
+	for m in in_progress_missions:
+		m["time_left"] += -1
+	
+	# detect finished missions and update in_progress_missions
+	var updated_in_progress_missions = []
 	var finished_mission = []
-	var mid_to_be_erased = []
-	for mid in in_progress_missions:
+	for mid in range(in_progress_missions.size()):
 		if in_progress_missions[mid]["time_left"]==0:
 			finished_mission.append(in_progress_missions[mid].duplicate())
-			var new_m_in_cd = in_progress_missions[mid].duplicate()
-			new_m_in_cd.erase("time_left")
-			new_m_in_cd.erase("character")
-			new_m_in_cd.erase("node-inlist")
-			new_m_in_cd["cd_left"] = new_m_in_cd["cd"]
-			in_cd_missions[mid] = new_m_in_cd
-			mid_to_be_erased.append(mid)
-	for mid in mid_to_be_erased:
-		in_progress_missions.erase(mid)
-	print("finished mission size: ", str(finished_mission.size()))
+		else:
+			updated_in_progress_missions.append(in_progress_missions[mid].duplicate())
+	in_progress_missions = updated_in_progress_missions
 	
-	# move mission from cd to available if cd done
-	mid_to_be_erased = []
-	for mid in in_cd_missions:
-		if in_cd_missions[mid]["cd_left"]==0:
-			var new_m_in_a = in_cd_missions[mid].duplicate()
-			new_m_in_a.erase("cd_left")
-			available_missions[mid] = new_m_in_a
-			mid_to_be_erased.append(mid)
-	for mid in mid_to_be_erased:
-		in_cd_missions.erase(mid)
+	print("finished mission size: ", str(finished_mission.size()))
 	
 	# mission result : reward, risk increasing gauge and risk leading to defection
 	# + telling character manager is character is back home or left
 	for fm in finished_mission:
 		var gain = 0
-		var add_risk = 0
-		var success = false
-		
-		match fm["type"]:
-			"pickpocket":
-				for i in range(fm["reward"]):
-					gain += randi_range(0,10) + fm["character"]["speed"]
-				add_risk = max(fm["risk"]*2 - fm["character"]["speed"] - fm["character"]["charm"], 0)
-				success = gain>0
-			"robbery":
-				for i in range(fm["reward"]):
-					gain += (randi_range(5,10) + fm["character"]["speed"])*2
-				add_risk = max(fm["risk"]*5 - fm["character"]["speed"] - fm["character"]["geek"], 2)
-				success = gain>0
-			"blackmail":
-				var r = randi_range(0, fm["reward"] + 3)
-				success = fm["character"]["charm"] + fm["character"]["geek"] > r
-				if success:
-					gain += randi_range(20,50) * fm["reward"]
-				add_risk = max(fm["risk"]*7 - fm["character"]["charm"], 1)
-			_:
-				print("!! UNKOWN type of mission : ", str(fm["type"]))
-				
+		var raw_success = randf_range(0, 1)
+		var success = (1-raw_success) <= (fm["type_success"]+0.05*fm["character"][fm["stat_success"]])
+		if success :
+			gain = fm["reward"] * fm["type_reward"] * fm["character"][fm["stat_reward"]]
+			
 		fm["gain"] = gain
-		fm["add_risk"] = add_risk
 		fm["success"] = success
-		fm["char_leaves"] = (add_risk>20 or !success) and randfn(0.0, 1.0)>0.5
+		fm["raw_success"] = raw_success
+		fm["char_leaves"] = !success and randf_range(0.0, 1.0)>0.5
 		fm["quote"] = get_quote(fm)
 	
 	print(finished_mission)
@@ -331,23 +334,16 @@ func get_quote(fm):
 				].pick_random()
 	if !fm["success"]:
 		return ["sorry boss", "That's a fail, sowwy", "snif :/",
-				"but I worked so hard for this ... adn .. nothing",
+				"but I worked so hard for this ... and .. nothing",
 				"not this time, can't win them all I guess"].pick_random()
-	if fm["add_risk"] <=1 :
+	if fm["gain"]>100:
+		return ["I am amazing",
+				"I deserve a promotion for that I am that great.",
+				"look at all that cash! we are so rich, woohoo!"].pick_random()
+	if fm["gain"]>50:
 		return ["I am proud of myself :)",
 				"There you go, another great success by ME ^^",
-				"and done!",
-				"Here"
-				].pick_random()
-	if fm["add_risk"] <= 10:
-		return ["I might have been seen.",
-				"check! was I followed?",
-				"I have a bad feeling about this...",
-				"Here you go! But, just so you know, I might have angered some people"
-				].pick_random()
-	else:
-		if fm["gain"]>100:
-			return "look at all that cash! it just might be worth the risk"
-		else:
-			return "hmm, damgerous business for little return here"
-	return "ahrumph"
+				"great success boss!",
+				"Aren't I your best of thieves?"].pick_random()
+	return ["and done!","Here", "all in a day's work",
+			"there you go","arumph"].pick_random()

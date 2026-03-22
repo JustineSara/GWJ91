@@ -1,12 +1,13 @@
 extends Node2D
 
 var char_current = 0
-var char_max = 1
+var char_max = 0
 var char_data = []
 var recruits_data = []
 var char_left = []
 var show_list
 var show_recruit
+var bonus_to_stats = {"speed":0, "charm":0, "geek":0}
 signal show_character_list(doshow)
 signal show_recruitement(fromwho,doshow)
 signal share_character_data(data)
@@ -34,7 +35,7 @@ func _ready():
 	show_recruit = false
 	node_friend_model.hide()
 	node_list.hide()
-	_receive_command("char_add",{"name":"GrandMa","speed":0,"charm":3,"geek":0})
+	#_receive_command("char_add",{"name":"GrandMa","speed":0,"charm":3,"geek":0})
 	
 	nodes_recruit_choices = node_2d_recruitement.find_children("choix_*")
 	nodes_recruit_nochoices = node_2d_recruitement.find_children("no_choix_*")
@@ -75,9 +76,23 @@ func _receive_command(dowhat, data):
 			_on_char_number_change(0, data)
 		"new_recruit":
 			time_for_new_recruits()
+		"update_bonus":
+			bonus_to_stats[data[0]] += data[1]
+			update_characters_stats(data[0],data[1])
+			recruits_data_2_view()
 		_:
 			print("!! Unkown command: ", str(dowhat), " sent to characters.gd!")
 
+
+func update_characters_stats(stat, bonus):
+	for c in char_data:
+		if c["where"] == "athome":
+			c[stat] += bonus
+		else:
+			c["future_bonuses"][stat]+=bonus
+	
+	update_side_visual()
+	share_character_data.emit(char_data)
 
 func lose_character(cname):
 	
@@ -93,6 +108,20 @@ func lose_character(cname):
 	share_character_data.emit(char_data)
 	_update_shown_numbers()
 
+func update_side_visual():
+	for c in char_data:
+		c["node-inlist"].get_node("VBoxContainer/Stats").text = "Speed {0}{1}{2}    Charm {3}{4}{5}    Geek {6}{7}{8}".format([
+				c["speed"],"+" if c["future_bonuses"]["speed"]>0 else "",c["future_bonuses"]["speed"] if c["future_bonuses"]["speed"]>0 else "",
+				c["charm"],"+" if c["future_bonuses"]["charm"]>0 else "",c["future_bonuses"]["charm"] if c["future_bonuses"]["charm"]>0 else "",
+				c["geek"],"+" if c["future_bonuses"]["geek"]>0 else "",c["future_bonuses"]["geek"] if c["future_bonuses"]["geek"]>0 else "",
+		])
+		if c["where"] == "athome":
+			c["node-inlist"].get_node("Container/athome").show()
+			c["node-inlist"].get_node("Container/onmission").hide()
+		else:
+			c["node-inlist"].get_node("Container/athome").hide()
+			c["node-inlist"].get_node("Container/onmission").show()
+		
 
 func show_hide_char_list():
 	print("SHOW/HIDE CHAR LIST")
@@ -133,6 +162,10 @@ func add_character(data):
 	new_node.name = str(data["name"])
 	#new_node.get_node("Container/Portrait").texture = #todo
 	new_node.get_node("VBoxContainer/Name").text = data["name"]
+	data["future_bonuses"] = {}
+	for s in ["speed","charm","geek"]:
+		data[s] += bonus_to_stats[s]
+		data["future_bonuses"][s]=0
 	new_node.get_node("VBoxContainer/Stats").text = "Speed {speed}    Charm {charm}    Geek {geek}".format(data)
 	node_list_in.add_child(new_node)
 	data["node-inlist"] = node_list_in.get_node(str(data["name"]))
@@ -149,15 +182,16 @@ func add_character(data):
 	share_character_data.emit(char_data)
 	_update_shown_numbers()
 
-func char_on_mission(cname):
+func char_on_mission(data):
+	var cname = data[0]
+	var mission_name = data[1]
 	for c in char_data:
 		if c["name"] == cname:
 			if c["where"] == "onmission":
 				print("!PROBLEM! sending character ", cname, " on a mission while they are already away!")
 			else:
 				c["where"] = "onmission"
-				c["node-inlist"].get_node("Container/athome").hide()
-				c["node-inlist"].get_node("Container/onmission").show()
+	update_side_visual()
 	share_character_data.emit(char_data)
 
 func char_back_home(cname):
@@ -167,8 +201,10 @@ func char_back_home(cname):
 				print("!PROBLEM! the character ", cname, " is already home, why are they coming back?!")
 			else:
 				c["where"] = "athome"
-				c["node-inlist"].get_node("Container/athome").show()
-				c["node-inlist"].get_node("Container/onmission").hide()
+				for k in ["speed","charm","geek"]:
+					c[k] += c["future_bonuses"][k]
+					c["future_bonuses"][k] = 0
+	update_side_visual()
 	share_character_data.emit(char_data)
 
 func generate_3profiles():
@@ -189,17 +225,9 @@ func generate_3profiles():
 				name = available_names.pick_random()
 		available_names.erase(name)
 		used_names.append(name)
-		var stats = ["s","s","s","c","c","c","g","g","g"]
-		var s=0
-		var c=0
-		var g=0
-		for ii in range(3):
-			var stat = stats.pick_random()
-			match stat:
-				"s": s+=1
-				"c": c+=1
-				"g": g+=1
-			stats.erase(stat)
+		var s=randi_range(0,5)
+		var c=randi_range(0,5)
+		var g=randi_range(0,5)
 		profiles.append({"name":name,"speed":s,"charm":c,"geek":g})
 	
 	recruits_data = profiles.duplicate()
@@ -207,7 +235,10 @@ func generate_3profiles():
 func recruit_info_in_view(n, r):
 	# n = choice node; r = recruit data
 	n.get_node("Name").text = r["name"]
-	n.get_node("Stats").text = "Speed {speed}\nCharm {charm}\nGeek {geek}".format(r)
+	n.get_node("Stats").text = "Speed {0}+{1}\nCharm {2}+{3}\nGeek {4}+{5}".format([
+		r["speed"], bonus_to_stats["speed"],
+		r["charm"], bonus_to_stats["charm"],
+		r["geek"], bonus_to_stats["geek"] ])
 
 func recruits_data_2_view():
 	for i in range(3):

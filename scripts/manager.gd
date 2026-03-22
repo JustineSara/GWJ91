@@ -2,12 +2,8 @@ extends Node2D
 
 var room_nodes
 
-var money = 5
+var money = 20
 var money_goal = 500
-
-# TODO: delete danger level
-var danger_level = 0
-var danger_level_limit = 100
 
 signal buying(dowhat, data) # dowhat = hide or show; data = list_available_rooms
 signal change_room(room_id, room_type)
@@ -25,14 +21,20 @@ var selected_room
 @onready var node_2d_days = $"Node2D-Days"
 @onready var node_2d_start_screen = $"Node2D-StartScreen"
 @onready var node_2d_end_screen = $"Node2D-EndScreen"
+@onready var node_2d_mamie = $"House/Characters/Node2D-Mamie"
 
 var list_game_nodes
 
 var dict_room_cost = {
-	"kitchen": 20,
-	"dormitory": 5,
-	"training-dexterity": 20,
-	"empty": 2}
+	"dormitory": 20,
+	"train-speed-1": 25,
+	"train-charm-1": 25,
+	"train-geek-1": 25,
+	"observatory":50,
+	"train-speed-2": 70,
+	"train-charm-2": 70,
+	"train-geek-2": 70,
+	}
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -79,9 +81,17 @@ func _on_game_ends():
 	node_2d_end_screen.get_node(node_name+"/Label").text=str(money)+"/"+str(money_goal)
 	node_2d_end_screen.show()
 
-func _show_buying_menu(room_number):
+func _show_buying_menu(room_number, room_type):
 	selected_room = room_number
-	modify_show_left("buyroom", true)
+	match room_type:
+		"empty":
+			modify_show_left("buyroom", true)
+		"dormitory":
+			modify_show_left("charlist", true)
+		"grandma":
+			node_2d_mamie._clicked_on_mamy()
+		_ :
+			print("room ", str(room_number)," of type ", room_type, " is selected but nothing to show")
 
 func _bying_room():
 	var list_available_room = []
@@ -116,8 +126,6 @@ func _change_info(info, add):
 	match info:
 		"money":
 			_change_money(add)
-		"danger":
-			_change_danger_level(add)
 		"day":
 			days.emit("inc_day", 1)
 			modify_show_center("house", true)
@@ -130,22 +138,35 @@ func _change_money(add):
 	node_2d_money.change_money(money)
 	_bying_room()
 
-func _change_danger_level(add):
-	danger_level += add
-	if danger_level > danger_level_limit:
-		print("DANGER LEVEL LIMIT REACHED!!")
 
 ####### IMPACT FROM ROOMS ########
 
 var room_add = {
-	"dormitory": func():characters.emit("max_change", +5)
+	"dormitory": func():characters.emit("max_change", +4),
+	"speed1": func():characters.emit("update_bonus",["speed", 1]),
+	"train-speed-1": func():characters.emit("update_bonus",["speed", 1]),
+	"train-charm-1": func():characters.emit("update_bonus",["charm", 1]),
+	"train-geek-1": func():characters.emit("update_bonus",["geek", 1]),
+	"train-speed-2": func():characters.emit("update_bonus",["speed", 2]),
+	"train-charm-2": func():characters.emit("update_bonus",["charm", 2]),
+	"train-geek-2": func():characters.emit("update_bonus",["geek", 2]),
+	"observatory": func():missions.emit("update_missions_per_day",1)
 }
 
+# room_destroy is useless now since we cannot destroy the room now
 var room_destroy = {
-	"dormitory": func():characters.emit("max_change", -5),
+	"dormitory": func():characters.emit("max_change", -4),
 	"grandma": func():
 				characters.emit("char_delete", "GrandMa")
-				characters.emit("max_change", -1)
+				characters.emit("max_change", -1),
+	"speed1": func():characters.emit("update_bonus",["speed", -1]),
+	"train-speed-1": func():characters.emit("update_bonus",["speed", -1]),
+	"train-charm-1": func():characters.emit("update_bonus",["charm", -1]),
+	"train-geek-1": func():characters.emit("update_bonus",["geek", -1]),
+	"train-speed-2": func():characters.emit("update_bonus",["speed", -2]),
+	"train-charm-2": func():characters.emit("update_bonus",["charm", -2]),
+	"train-geek-2": func():characters.emit("update_bonus",["geek", -2]),
+	"observatory": func():missions.emit("update_missions_per_day",-1)
 }
 
 ####### MANAGE WHAT IS SHOWN #######
