@@ -55,7 +55,6 @@ signal end_of_day_missions(finished_missions)
 func _ready():
 	sidepanel_model.hide()
 	do_side_panel()
-	update_counter()
 	
 	_ready_missions()
 	for mid in mission_data:
@@ -65,6 +64,8 @@ func _ready():
 			to_be_discovered_missions[mid] = mission_data[mid].duplicate()
 	discover_x_missions(2)
 	centralpanel_update_available_missions()
+	
+	update_counter()
 	
 	characters.share_character_data.connect(_update_char_data)
 	char_and_mission.connect(characters._receive_command)
@@ -165,7 +166,7 @@ func do_side_panel():
 
 func update_counter():
 	var Nmission = in_progress_missions.size()
-	counter_label.text= "{0} mission{1}".format([Nmission, "s" if Nmission>1 else ""])
+	counter_label.text= "{0} mission{1} /{2}".format([Nmission, "s" if Nmission>1 else "", available_missions.size()+Nmission])
 
 func centralpanel_update_available_missions():
 	for mid in mission_data:

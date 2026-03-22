@@ -12,22 +12,32 @@ var story = [
 @onready var mamy_talks = $MamyTalks
 @onready var mamy_text = $MamyTalks/RichTextLabel
 var i
+var has_given_today = false
 
 signal more_money(add)
 
 func _clicked_on_mamy():
 	mamy_talks.show()
-	i = 0
-	mamy_text.text = story[i]
+	if has_given_today:
+		mamy_text.text = "Come back tomorrow my dear, grand ma is tired."
+	else:
+		i = 0
+		mamy_text.text = story[i]
 
 func _clicked_on_next():
-	i += 1
-	if i >= story.size():
+	if has_given_today:
 		mamy_talks.hide()
-		print("Gand Ma gave you some cash")
-		var add = randi_range(1, 5)
-		print(add)
-		more_money.emit(add)
 	else:
-		mamy_text.text = story[i]
-		
+		i += 1
+		if i >= story.size():
+			has_given_today = true
+			mamy_talks.hide()
+			print("Gand Ma gave you some cash")
+			var add = randi_range(1, 5)
+			print(add)
+			more_money.emit(add)
+		else:
+			mamy_text.text = story[i]
+
+func next_day():
+	has_given_today = false

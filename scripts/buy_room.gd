@@ -3,14 +3,14 @@ extends Node2D
 signal bought_room(room_type, cost)
 
 var dict_room_images = {
-	"empty": preload("res://images/room_empty.png"),
+	#"empty": preload("res://images/room_empty.png"),
 	"grandma": preload("res://images/room_grandma.png"),
 	"kitchen": preload("res://images/room_kitchen.png"),
 	"dormitory": preload("res://images/room_dormitory.png"),
 	"training-dexterity": preload("res://images/room_trainning-dexterity.png")
 	}
 var dict_room_cost = {
-	"empty": 2,
+	#"empty": 2,
 	"dormitory": 5,
 	"training-dexterity": 20,
 	"kitchen": 20,

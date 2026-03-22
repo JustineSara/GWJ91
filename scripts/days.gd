@@ -14,6 +14,8 @@ var cm_visual_nodes = []
 @onready var characters = $"../Node2D-Characters"
 
 var day_n = 1
+var max_days = 10
+signal _game_ends
 @onready var counter = $"Node2D-counter/Label"
 
 
@@ -36,12 +38,15 @@ func _receive_command(dowhat, data):
 			button_end_day.visible = !data
 		"inc_day":
 			day_n += 1
-			update_counter()
+			if day_n > max_days:
+				_game_ends.emit()
+			else :
+				update_counter()
 		_ :
 			print("!! Unknown command ", dowhat, " sent to days !")
 
 func update_counter():
-	counter.text = "day " + str(day_n)
+	counter.text = "day " + str(day_n) +" /10"
 
 func get_completed_missions(cm):
 	if completed_missions.size() == 0:

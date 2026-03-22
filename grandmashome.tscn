@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://q3rj721vhq07" path="res://images/chatbubble.png" id="14_qpcum"]
 [ext_resource type="Texture2D" uid="uid://blbkng8t3cgm0" path="res://images/button_cross.png" id="14_xjbmf"]
 [ext_resource type="Texture2D" uid="uid://bx38ih6s6p8x1" path="res://images/button_recruit.png" id="15_3t1rs"]
+[ext_resource type="Texture2D" uid="uid://dowt1mf4nb7da" path="res://images/dollar.png" id="15_ofnsh"]
 [ext_resource type="Texture2D" uid="uid://dw8gf3mqb1nsd" path="res://images/button_next.png" id="15_xjbmf"]
 [ext_resource type="Texture2D" uid="uid://y5ndmf3evc0k" path="res://images/cadreblanc.png" id="20_6or4k"]
 [ext_resource type="Texture2D" uid="uid://g1w68w27uk05" path="res://images/button_blue.png" id="21_kn32w"]
@@ -41,6 +42,15 @@
 [ext_resource type="Texture2D" uid="uid://col40rnht801i" path="res://images/button_check.png" id="38_knm5s"]
 [ext_resource type="Texture2D" uid="uid://cnj30m1evfi31" path="res://images/sun.png" id="38_twkth"]
 [ext_resource type="Script" uid="uid://c085800q46ihn" path="res://scripts/button_ok_mission_.gd" id="40_ol36p"]
+[ext_resource type="Texture2D" uid="uid://bellt3p54ndqf" path="res://images/startscreen.png" id="42_cn5sj"]
+[ext_resource type="Texture2D" uid="uid://bu5wtvf7d7tyj" path="res://images/button_cross_white.png" id="43_ofnsh"]
+[ext_resource type="Texture2D" uid="uid://dbf5w1uqwvj1g" path="res://images/endscreen_.png" id="45_trtri"]
+[ext_resource type="Texture2D" uid="uid://rmsqd1livygn" path="res://images/endscreen_victory.png" id="46_0cq7m"]
+[ext_resource type="Texture2D" uid="uid://dq6lrr3dsr15m" path="res://images/endscreen_defeat.png" id="47_kme76"]
+[ext_resource type="Texture2D" uid="uid://6gagi5autkmp" path="res://images/button_play.png" id="48_6t1dn"]
+[ext_resource type="Script" uid="uid://cihae65567il0" path="res://scripts/button_playagain_.gd" id="49_6t1dn"]
+[ext_resource type="Texture2D" uid="uid://c7m1efs1gmt51" path="res://images/button_quit.png" id="49_rixpe"]
+[ext_resource type="Script" uid="uid://dewq5xbftq2vj" path="res://scripts/button_quit_.gd" id="51_rixpe"]
 
 [sub_resource type="Theme" id="Theme_yndtl"]
 default_font_size = 25
@@ -81,6 +91,14 @@ font_color = Color(0.31223068, 0.8703781, 0.4231268, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_knm5s"]
 font_size = 12
 
+[sub_resource type="LabelSettings" id="LabelSettings_kme76"]
+font_size = 50
+font_color = Color(0.2794973, 0.7630185, 0.37323254, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ctfvg"]
+font_size = 50
+font_color = Color(0.85705787, 0.53653204, 0.13835305, 1)
+
 [node name="Node2D" type="Node2D" unique_id=744995314]
 script = ExtResource("1_unme3")
 
@@ -93,9 +111,11 @@ centered = false
 position = Vector2(-64, 0)
 
 [node name="Sprite2D-Background" type="Sprite2D" parent="House" unique_id=794254189]
-position = Vector2(575.78375, 323.665)
+position = Vector2(478, 324.99997)
 scale = Vector2(1.3518596, 1.2493606)
 texture = ExtResource("1_bqrvc")
+region_enabled = true
+region_rect = Rect2(0, 0, 707.3479, 516)
 
 [node name="room" type="Node2D" parent="House" unique_id=1818825851]
 
@@ -246,17 +266,23 @@ frame_progress = 0.49183717
 script = ExtResource("2_diw26")
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D-Money" unique_id=1750318958]
-position = Vector2(1038.6136, 28)
+position = Vector2(997.00006, 41)
 scale = Vector2(0.4772728, 0.47727278)
 texture = ExtResource("3_dw328")
 
+[node name="Sprite2D2" type="Sprite2D" parent="Node2D-Money" unique_id=458386885]
+visible = false
+position = Vector2(981.875, 48.25)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("15_ofnsh")
+
 [node name="RichTextLabel" type="RichTextLabel" parent="Node2D-Money" unique_id=273367329]
-offset_left = 1064.6136
-offset_top = 7.0
-offset_right = 1148.0
-offset_bottom = 46.0
+offset_left = 1025.0
+offset_top = 23.0
+offset_right = 1108.3864
+offset_bottom = 62.0
 size_flags_horizontal = 3
-text = "10"
+text = "100 /500"
 vertical_alignment = 1
 
 [node name="Node2D-buyingroom" type="Node2D" parent="." unique_id=527404512]
@@ -319,6 +345,7 @@ autowrap_mode = 2
 script = ExtResource("12_qpcum")
 
 [node name="Node2D-counter" type="Node2D" parent="Node2D-Characters" unique_id=265222378]
+position = Vector2(-77, 12)
 
 [node name="Button" type="Button" parent="Node2D-Characters/Node2D-counter" unique_id=1570012502]
 offset_left = 875.0
@@ -657,7 +684,7 @@ vertical_alignment = 1
 script = ExtResource("26_aaiig")
 
 [node name="Node2D-counter" type="Node2D" parent="Node2D-Missions" unique_id=1150541058]
-position = Vector2(640, 0)
+position = Vector2(582, 7)
 
 [node name="Button" type="Button" parent="Node2D-Missions/Node2D-counter" unique_id=1412121131]
 offset_top = 12.0
@@ -765,7 +792,6 @@ autowrap_mode = 0
 horizontal_alignment = 1
 
 [node name="Node2D-centralpanel" type="Node2D" parent="Node2D-Missions" unique_id=1480612170]
-visible = false
 position = Vector2(69, 88)
 
 [node name="Sprite2D" type="Sprite2D" parent="Node2D-Missions/Node2D-centralpanel" unique_id=2090023450]
@@ -816,7 +842,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="mission-ref" type="Control" parent="Node2D-Missions/Node2D-centralpanel/VScrollBar/MissionContainer" unique_id=984248644]
-visible = false
 custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 metadata/name = "pickpocket @ the market"
@@ -1331,6 +1356,101 @@ label_settings = SubResource("LabelSettings_knm5s")
 horizontal_alignment = 1
 autowrap_mode = 3
 
+[node name="Node2D-StartScreen" type="Node2D" parent="." unique_id=1895413995]
+visible = false
+
+[node name="BlackBackground" type="Sprite2D" parent="Node2D-StartScreen" unique_id=22043765]
+scale = Vector2(1.44, 1.44)
+texture = ExtResource("2_6or4k")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-StartScreen" unique_id=713156562]
+position = Vector2(573, 325)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("42_cn5sj")
+
+[node name="Button" type="Button" parent="Node2D-StartScreen" unique_id=1374740413]
+offset_left = 905.0
+offset_top = 52.0
+offset_right = 985.0
+offset_bottom = 132.0
+icon = ExtResource("43_ofnsh")
+expand_icon = true
+metadata/_edit_use_anchors_ = true
+
+[node name="Node2D-EndScreen" type="Node2D" parent="." unique_id=2133421752]
+
+[node name="BlackBackground" type="Sprite2D" parent="Node2D-EndScreen" unique_id=981763470]
+scale = Vector2(1.44, 1.44)
+texture = ExtResource("2_6or4k")
+centered = false
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D-EndScreen" unique_id=1652155331]
+position = Vector2(573, 325)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("45_trtri")
+
+[node name="Victory" type="Node2D" parent="Node2D-EndScreen" unique_id=795690568]
+visible = false
+
+[node name="Victory" type="Sprite2D" parent="Node2D-EndScreen/Victory" unique_id=1278044552]
+position = Vector2(576.99994, 246)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("46_0cq7m")
+region_rect = Rect2(0, 0, 277, 65.252914)
+
+[node name="Label" type="Label" parent="Node2D-EndScreen/Victory" unique_id=1959291969]
+offset_left = 433.0
+offset_top = 291.0
+offset_right = 733.0
+offset_bottom = 360.0
+text = "506 / 500"
+label_settings = SubResource("LabelSettings_kme76")
+horizontal_alignment = 1
+
+[node name="Defeat" type="Node2D" parent="Node2D-EndScreen" unique_id=1507943940]
+visible = false
+
+[node name="Sprite" type="Sprite2D" parent="Node2D-EndScreen/Defeat" unique_id=729129827]
+position = Vector2(576.99994, 246)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("47_kme76")
+region_rect = Rect2(0, 0, 277, 65.252914)
+
+[node name="Label" type="Label" parent="Node2D-EndScreen/Defeat" unique_id=1290053122]
+offset_left = 430.0
+offset_top = 291.0
+offset_right = 730.0
+offset_bottom = 360.0
+text = "490 / 500"
+label_settings = SubResource("LabelSettings_ctfvg")
+horizontal_alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="Node2D-EndScreen" unique_id=1768417659]
+offset_left = 118.0
+offset_top = 543.0
+offset_right = 379.0
+offset_bottom = 583.0
+text = "Thieves Guild Starter Kit itch page"
+underline = 1
+uri = "https://lyunee.itch.io/"
+
+[node name="Play" type="Button" parent="Node2D-EndScreen" unique_id=2108535898]
+offset_left = 715.0
+offset_top = 423.0
+offset_right = 1010.0
+offset_bottom = 504.0
+icon = ExtResource("48_6t1dn")
+script = ExtResource("49_6t1dn")
+
+[node name="Quit" type="Button" parent="Node2D-EndScreen" unique_id=386354669]
+offset_left = 715.0
+offset_top = 514.0
+offset_right = 1010.0
+offset_bottom = 595.0
+icon = ExtResource("49_rixpe")
+script = ExtResource("51_rixpe")
+
 [connection signal="buying" from="." to="Node2D-buyingroom" method="_on_buying"]
 [connection signal="more_money" from="House/Characters/Node2D-Mamie" to="." method="_change_money"]
 [connection signal="pressed" from="House/Characters/Node2D-Mamie/Button" to="House/Characters/Node2D-Mamie" method="_clicked_on_mamy"]
@@ -1348,4 +1468,6 @@ autowrap_mode = 3
 [connection signal="pressed" from="Node2D-Missions/Node2D-sidepanel/ScrollContainer/VBoxContainer/Button-startmission" to="Node2D-Missions" method="show_hide_mission_start"]
 [connection signal="pressed" from="Node2D-Missions/Node2D-centralpanel/Button-close" to="Node2D-Missions" method="show_hide_mission_start"]
 [connection signal="pressed" from="Node2D-Missions/Node2D-centralpanel/Button-startmission" to="Node2D-Missions" method="_start_mission"]
+[connection signal="dayends" from="Node2D-Days" to="House/Characters/Node2D-Mamie" method="next_day"]
 [connection signal="pressed" from="Node2D-Days/Node2D-centralpanel/Button-checkall" to="Node2D-Days" method="ok_all_missions"]
+[connection signal="pressed" from="Node2D-StartScreen/Button" to="." method="_on_close_start_screen"]

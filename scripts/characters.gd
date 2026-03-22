@@ -95,6 +95,7 @@ func lose_character(cname):
 
 
 func show_hide_char_list():
+	print("SHOW/HIDE CHAR LIST")
 	show_list = not show_list
 	show_character_list.emit("charlist", show_list)
 

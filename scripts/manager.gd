@@ -3,6 +3,9 @@ extends Node2D
 var room_nodes
 
 var money = 5
+var money_goal = 500
+
+# TODO: delete danger level
 var danger_level = 0
 var danger_level_limit = 100
 
@@ -20,7 +23,10 @@ var selected_room
 @onready var house = $House
 @onready var node_2d_missions = $"Node2D-Missions"
 @onready var node_2d_days = $"Node2D-Days"
+@onready var node_2d_start_screen = $"Node2D-StartScreen"
+@onready var node_2d_end_screen = $"Node2D-EndScreen"
 
+var list_game_nodes
 
 var dict_room_cost = {
 	"kitchen": 20,
@@ -44,11 +50,34 @@ func _ready():
 	characters.connect(node_2d_characters._receive_command)
 	missions.connect(node_2d_missions._receive_command)
 	node_2d_days.dayends.connect(_day_ends)
+	node_2d_days._game_ends.connect(_on_game_ends)
 	days.connect(node_2d_days._receive_command)
 	node_2d_days._change_info.connect(_change_info)
 	
+	list_game_nodes = [node_2d_money, node_2d_characters, house, node_2d_missions, node_2d_days]
+	for n in list_game_nodes:
+		n.hide()
+	node_2d_end_screen.hide()
+	node_2d_start_screen.show()
+
+func _on_close_start_screen():
+	for n in list_game_nodes:
+		n.show()
+	node_2d_start_screen.hide()
 	show_center_side()
 	show_left_side()
+
+func _on_game_ends():
+	for n in list_game_nodes:
+		n.hide()
+	var node_name
+	if money >= money_goal:
+		node_name = "Victory"
+	else:
+		node_name = "Defeat"
+	node_2d_end_screen.get_node(node_name).show()
+	node_2d_end_screen.get_node(node_name+"/Label").text=str(money)+"/"+str(money_goal)
+	node_2d_end_screen.show()
 
 func _show_buying_menu(room_number):
 	selected_room = room_number
@@ -64,10 +93,12 @@ func _bying_room():
 			for r in dict_room_cost:
 				if dict_room_cost[r]<= money and r != "empty":
 					list_available_room.append(r)
+			buying.emit("show", list_available_room)
 		else:
-			if money >= dict_room_cost["empty"]:
-				list_available_room.append("empty")
-		buying.emit("show", list_available_room)
+			## TODO : show information instead of nothing
+			buying.emit("hide",null)
+			#if money >= dict_room_cost["empty"]:
+				#list_available_room.append("empty")
 	
 func _bought_room(room_type, cost):
 	_change_money(cost*-1)
