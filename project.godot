@@ -15,6 +15,10 @@ run/main_scene="uid://nmjd7vpq04ln"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[display]
+
+window/size/maximize_disabled=true
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
